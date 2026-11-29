@@ -40,6 +40,7 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
     DelimiterStringList,
     ImmutableListDefaults<T, String>,
     HasCsvStringListTsvStringList,
+    HasDelimiterSeparatedValuesKind,
     HasMultiLineText,
     HasTextWithSeparator,
     SupportsLineBreakDelimiter<T> {
@@ -366,6 +367,7 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
 
     // HasDelimiterSeparatedValuesKind..................................................................................
 
+    @Override
     public abstract DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind();
 
     // equals...........................................................................................................

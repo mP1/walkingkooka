@@ -46,6 +46,16 @@ public final class TsvStringListTest extends CsvTsvStringListTestCase<TsvStringL
         );
     }
 
+    // HasDelimiterSeparatedValuesKind..................................................................................
+
+    @Test
+    public void testDelimiterSeparatedValuesKind() {
+        this.delimiterSeparatedValuesKindAndCheck(
+            this.createList(),
+            DelimiterSeparatedValuesKind.TAB
+        );
+    }
+
     // ParseString......................................................................................................
 
     @Test
