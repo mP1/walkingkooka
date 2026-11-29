@@ -83,12 +83,15 @@ public final class StringList extends AbstractList<String>
     @Override
     public StringList subList(final int from,
                               final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceStrings(
-                this.strings.subList(
-                    from,
-                    to
+        return (StringList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceStrings(
+                    this.strings.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
