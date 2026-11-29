@@ -37,7 +37,7 @@ import java.util.stream.Collectors;
  */
 abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractList<String>
     implements CanRemoveTrailingNullOrEmptyStrings,
-    DelimiterStringImmutableList,
+    DelimiterStringList,
     ImmutableListDefaults<T, String>,
     HasCsvStringListTsvStringList,
     HasMultiLineText,

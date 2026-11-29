@@ -17,7 +17,7 @@
 
 package walkingkooka.collect.list;
 
-public interface DelimiterStringImmutableListTesting2<T extends DelimiterStringImmutableList> extends ImmutableListTesting<T, String>,
-    DelimiterStringImmutableListTesting,
+public interface DelimiterStringListTesting2<T extends DelimiterStringList> extends ImmutableListTesting<T, String>,
+    DelimiterStringListTesting,
     StringLikeListTesting2<T> {
 }

@@ -22,7 +22,7 @@ import walkingkooka.text.HasTextWithSeparator;
 /**
  * An {@link ImmutableList} of {@link String string values} with a delimiter such as CSV
  */
-public interface DelimiterStringImmutableList extends StringLikeList,
+public interface DelimiterStringList extends StringLikeList,
     ImmutableList<String>,
     CanRemoveTrailingNullOrEmptyStrings,
     HasTextWithSeparator {
