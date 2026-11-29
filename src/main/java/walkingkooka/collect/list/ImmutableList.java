@@ -169,7 +169,7 @@ public interface ImmutableList<E> extends List<E>,
             throw new IndexOutOfBoundsException("Invalid to index " + to + " > " + size);
         }
 
-        if (from == 0 || to == size) {
+        if (from == 0 && to == size) {
             return this;
         }
 
