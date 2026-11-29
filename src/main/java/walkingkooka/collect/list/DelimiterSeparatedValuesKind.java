@@ -20,10 +20,13 @@ package walkingkooka.collect.list;
 import walkingkooka.EndOfTextException;
 import walkingkooka.InvalidCharacterException;
 import walkingkooka.NeverError;
+import walkingkooka.io.FileExtension;
+import walkingkooka.io.HasFileExtension;
 import walkingkooka.text.CharSequences;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -31,7 +34,8 @@ import java.util.function.Function;
  * An enumeration with type safe methods to parse, fetch an empty instance and get the actual separator character.
  * Possible new entries include SEMI-COLON and PIPE.
  */
-public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImpl<T>> {
+public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImpl<T>>
+    implements HasFileExtension {
 
     public final static DelimiterSeparatedValuesKind<CsvStringList> COMMA = new DelimiterSeparatedValuesKind<CsvStringList>(
         ',',
@@ -39,7 +43,8 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
         (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
             CsvStringList.EMPTY :
             new CsvStringList(elements),
-        CsvStringList.EMPTY
+        CsvStringList.EMPTY,
+        FileExtension.CSV
     );
 
     public final static DelimiterSeparatedValuesKind<TsvStringList> TAB = new DelimiterSeparatedValuesKind<TsvStringList>(
@@ -48,19 +53,23 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
         (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
             TsvStringList.EMPTY :
             new TsvStringList(elements),
-        TsvStringList.EMPTY
+        TsvStringList.EMPTY,
+        FileExtension.TSV
     );
 
     private DelimiterSeparatedValuesKind(final char character,
                                          final Function<List<String>, T> setElements,
                                          final Function<List<DelimiterStringListImplElement>, T> newInstance,
-                                         final T empty) {
+                                         final T empty,
+                                         final FileExtension fileExtension) {
         super();
         this.character = character;
         this.setElements = setElements;
         this.newInstance = newInstance;
 
         this.empty = empty;
+
+        this.fileExtension = Optional.of(fileExtension);
     }
 
     public char character() {
@@ -369,4 +378,13 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
 
     private final static String DOUBLE_QUOTE_STRING = "\"";
     private final static String DOUBLE_DOUBLE_QUOTE_STRING = "\"\"";
+
+    // HasFileExtension.................................................................................................
+
+    @Override
+    public Optional<FileExtension> fileExtension() {
+        return this.fileExtension;
+    }
+
+    private final Optional<FileExtension> fileExtension;
 }
