@@ -18,8 +18,10 @@
 package walkingkooka.text;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.reflect.PublicClassTesting;
 
-public class HasMultiLineTextTestingTest implements HasMultiLineTextTesting {
+public class HasMultiLineTextTestingTest implements PublicClassTesting<HasMultiLineTextTesting>,
+    HasMultiLineTextTesting {
 
     @Test
     public void testMultiLineTextAndCheck() {
@@ -42,5 +44,10 @@ public class HasMultiLineTextTestingTest implements HasMultiLineTextTesting {
             LineEnding.NL,
             "hello\nworld\n"
         );
+    }
+
+    @Override
+    public Class<HasMultiLineTextTesting> type() {
+        return HasMultiLineTextTesting.class;
     }
 }
