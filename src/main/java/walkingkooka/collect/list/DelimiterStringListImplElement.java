@@ -22,45 +22,45 @@ import java.util.Objects;
 /**
  * Wraps a single {@link String} belonging to a {@link CsvStringList} or {@link TsvStringList}.
  */
-abstract class CsvTsvStringListElement {
+abstract class DelimiterStringListImplElement {
 
-    static CsvTsvStringListElement string(final String string) {
-        return new CsvTsvStringListElementString(string);
+    static DelimiterStringListImplElement string(final String string) {
+        return new DelimiterStringListImplElementString(string);
     }
 
-    static CsvTsvStringListElement stringLineBreak(final String string) {
-        return new CsvTsvStringListElementStringLineBreak(string);
+    static DelimiterStringListImplElement stringLineBreak(final String string) {
+        return new DelimiterStringListImplElementStringLineBreak(string);
     }
 
-    CsvTsvStringListElement(final String string) {
+    DelimiterStringListImplElement(final String string) {
         super();
         this.string = Objects.requireNonNull(string);
     }
 
     final String string;
 
-    final CsvTsvStringListElement setString(final String string) {
+    final DelimiterStringListImplElement setString(final String string) {
         return this.string.equals(string) ?
             this :
             this.replaceString(string);
     }
 
-    abstract CsvTsvStringListElement replaceString(final String string);
+    abstract DelimiterStringListImplElement replaceString(final String string);
 
     /**
      * Tests if this {@link String} is followed by a line break.
      */
     final boolean isLineBreak() {
-        return this instanceof CsvTsvStringListElementStringLineBreak;
+        return this instanceof DelimiterStringListImplElementStringLineBreak;
     }
 
-    final CsvTsvStringListElement setLineBreak() {
+    final DelimiterStringListImplElement setLineBreak() {
         return this.isLineBreak() ?
             this :
             stringLineBreak(this.string);
     }
 
-    final CsvTsvStringListElement removeLineBreak() {
+    final DelimiterStringListImplElement removeLineBreak() {
         return this.isLineBreak() ?
             string(this.string) :
             this;
@@ -78,7 +78,7 @@ abstract class CsvTsvStringListElement {
         return this == other ||
             null != other && this.getClass() == other.getClass() &&
                 this.string.equals(
-                    ((CsvTsvStringListElement) other).string
+                    ((DelimiterStringListImplElement) other).string
                 );
     }
 

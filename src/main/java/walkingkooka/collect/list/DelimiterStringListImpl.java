@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
 /**
  * Base class for both {@link CsvStringList} and {@link TsvStringList}.
  */
-abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractList<String>
+abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> extends AbstractList<String>
     implements CanRemoveTrailingNullOrEmptyStrings,
     DelimiterStringList,
     ImmutableListDefaults<T, String>,
@@ -48,14 +48,14 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
     /**
      * Package private ctor use #parse or any would be mutator methods.
      */
-    CsvTsvStringList(final List<CsvTsvStringListElement> strings) {
+    DelimiterStringListImpl(final List<DelimiterStringListImplElement> strings) {
         super();
         this.strings = strings;
     }
 
     @Override
     public final String get(final int index) {
-        final CsvTsvStringListElement string = this.strings.get(index);
+        final DelimiterStringListImplElement string = this.strings.get(index);
         return null != string ?
             string.string :
             null;
@@ -63,7 +63,7 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
 
     @Override
     public final T deleteAtIndex(final int index) {
-        final List<CsvTsvStringListElement> strings = Lists.array();
+        final List<DelimiterStringListImplElement> strings = Lists.array();
         strings.addAll(this.strings);
         strings.remove(index);
 
@@ -75,7 +75,7 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
         Objects.requireNonNull(strings, "strings");
 
         return this.deleteStringsIf(
-            (final CsvTsvStringListElement element) -> strings.contains(element.string)
+            (final DelimiterStringListImplElement element) -> strings.contains(element.string)
         );
     }
 
@@ -84,12 +84,12 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
         Objects.requireNonNull(predicate, "predicate");
 
         return this.deleteStringsIf(
-            (final CsvTsvStringListElement element) -> predicate.test(element.string)
+            (final DelimiterStringListImplElement element) -> predicate.test(element.string)
         );
     }
 
-    private T deleteStringsIf(final Predicate<CsvTsvStringListElement> predicate) {
-        final List<CsvTsvStringListElement> deleteAll = Lists.array();
+    private T deleteStringsIf(final Predicate<DelimiterStringListImplElement> predicate) {
+        final List<DelimiterStringListImplElement> deleteAll = Lists.array();
         deleteAll.addAll(this.strings);
         deleteAll.removeIf(predicate);
 
@@ -102,14 +102,14 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
         T swapped = (T) this;
 
         if (left != right) {
-            final List<CsvTsvStringListElement> before = this.strings;
+            final List<DelimiterStringListImplElement> before = this.strings;
 
-            final CsvTsvStringListElement leftString = before.get(left);
-            final CsvTsvStringListElement rightString = before.get(right);
+            final DelimiterStringListImplElement leftString = before.get(left);
+            final DelimiterStringListImplElement rightString = before.get(right);
             if (false == leftString.equals(rightString)) {
 
-                // different need to return a new CsvTsvStringList
-                final List<CsvTsvStringListElement> after = Lists.array();
+                // different need to return a new DelimiterStringListImpl
+                final List<DelimiterStringListImplElement> after = Lists.array();
                 after.addAll(before);
 
                 after.set(
@@ -140,8 +140,8 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
                     ((TsvStringList) strings)
                 );
             } else {
-                final List<CsvTsvStringListElement> previous = this.strings;
-                final List<CsvTsvStringListElement> next = Lists.array();
+                final List<DelimiterStringListImplElement> previous = this.strings;
+                final List<DelimiterStringListImplElement> next = Lists.array();
                 int i = 0;
 
                 for (final String string : strings) {
@@ -151,7 +151,7 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
                         i < previous.size() ?
                             previous.get(i)
                                 .setString(string) :
-                            CsvTsvStringListElement.string(string)
+                            DelimiterStringListImplElement.string(string)
                     );
 
                     i++;
@@ -183,13 +183,13 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
 
     abstract T setTsvStringList(final TsvStringList tsvStringList);
 
-    private T setStrings(final List<CsvTsvStringListElement> strings) {
+    private T setStrings(final List<DelimiterStringListImplElement> strings) {
         return this.strings.equals(strings) ?
             (T) this :
             this.replaceStrings(strings);
     }
 
-    abstract T replaceStrings(final List<CsvTsvStringListElement> strings);
+    abstract T replaceStrings(final List<DelimiterStringListImplElement> strings);
 
     @Override
     public final int size() {
@@ -201,7 +201,7 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
         Objects.requireNonNull(string, "string");
     }
 
-    final List<CsvTsvStringListElement> strings;
+    final List<DelimiterStringListImplElement> strings;
 
     // HasCsvStringList.................................................................................................
 
@@ -302,7 +302,7 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
 
     @Override
     public final boolean lineBreak(final int index) {
-        return this.strings.get(index) instanceof CsvTsvStringListElementStringLineBreak;
+        return this.strings.get(index) instanceof DelimiterStringListImplElementStringLineBreak;
     }
 
     @Override
@@ -312,7 +312,7 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
         if (this.lineBreak(index)) {
             after = (T) this;
         } else {
-            final List<CsvTsvStringListElement> copy = Lists.array();
+            final List<DelimiterStringListImplElement> copy = Lists.array();
             copy.addAll(this.strings);
             copy.set(
                 index,
@@ -331,7 +331,7 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
         final T after;
 
         if (this.lineBreak(index)) {
-            final List<CsvTsvStringListElement> copy = Lists.array();
+            final List<DelimiterStringListImplElement> copy = Lists.array();
             copy.addAll(this.strings);
             copy.set(
                 index,
@@ -351,7 +351,7 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
     public final T clearAllLineBreaks() {
         return this.setStrings(
             this.strings.stream()
-                .map(CsvTsvStringListElement::removeLineBreak)
+                .map(DelimiterStringListImplElement::removeLineBreak)
                 .collect(Collectors.toList())
         );
     }
@@ -360,7 +360,7 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
     public final T setAllLineBreaks() {
         return this.setStrings(
             this.strings.stream()
-                .map(CsvTsvStringListElement::setLineBreak)
+                .map(DelimiterStringListImplElement::setLineBreak)
                 .collect(Collectors.toList())
         );
     }
@@ -378,11 +378,11 @@ abstract class CsvTsvStringList<T extends CsvTsvStringList<T>> extends AbstractL
             null != other &&
                 this.getClass() == other.getClass() &&
                 this.equals0(
-                    (CsvTsvStringList<?>) other
+                    (DelimiterStringListImpl<?>) other
                 );
     }
 
-    private boolean equals0(final CsvTsvStringList<?> other) {
+    private boolean equals0(final DelimiterStringListImpl<?> other) {
         return this.strings.equals(other.strings);
     }
 }

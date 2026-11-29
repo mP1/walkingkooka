@@ -17,14 +17,12 @@
 
 package walkingkooka.collect.list;
 
-final class CsvTsvStringListElementString extends CsvTsvStringListElement {
+import walkingkooka.reflect.PackagePrivateClassTesting;
 
-    CsvTsvStringListElementString(final String string) {
-        super(string);
-    }
+public final class DelimiterStringListImplElementTest implements PackagePrivateClassTesting<DelimiterStringListImplElement> {
 
     @Override
-    CsvTsvStringListElementString replaceString(final String string) {
-        return new CsvTsvStringListElementString(string);
+    public Class<DelimiterStringListImplElement> type() {
+        return DelimiterStringListImplElement.class;
     }
 }

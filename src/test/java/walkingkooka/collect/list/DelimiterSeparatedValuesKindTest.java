@@ -82,9 +82,9 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
         );
     }
 
-    private <T extends CsvTsvStringList<T>> void setElementsAndCheck(final DelimiterSeparatedValuesKind<T> values,
-                                                                     final List<String> elements,
-                                                                     final T expected) {
+    private <T extends DelimiterStringListImpl<T>> void setElementsAndCheck(final DelimiterSeparatedValuesKind<T> values,
+                                                                            final List<String> elements,
+                                                                            final T expected) {
         this.checkEquals(
             expected,
             values.setElements(elements)
@@ -109,8 +109,8 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
         );
     }
 
-    private <T extends CsvTsvStringList<T>> void emptyAndCheck(final DelimiterSeparatedValuesKind<T> values,
-                                                               final T expected) {
+    private <T extends DelimiterStringListImpl<T>> void emptyAndCheck(final DelimiterSeparatedValuesKind<T> values,
+                                                                      final T expected) {
         this.checkEquals(
             expected,
             values.empty()

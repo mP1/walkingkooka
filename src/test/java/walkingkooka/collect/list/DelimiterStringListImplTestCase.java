@@ -34,7 +34,7 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public abstract class CsvTsvStringListTestCase<T extends CsvTsvStringList<T>> implements DelimiterStringListTesting2<T>,
+public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringListImpl<T>> implements DelimiterStringListTesting2<T>,
     ParseStringTesting<T>,
     CanRemoveTrailingNullOrEmptyStringsTesting,
     HasCsvStringListTesting,
@@ -46,7 +46,7 @@ public abstract class CsvTsvStringListTestCase<T extends CsvTsvStringList<T>> im
     SupportsLineBreakDelimiterTesting2<T>,
     ThrowableTesting {
 
-    CsvTsvStringListTestCase() {
+    DelimiterStringListImplTestCase() {
         super();
     }
 
@@ -210,8 +210,8 @@ public abstract class CsvTsvStringListTestCase<T extends CsvTsvStringList<T>> im
             "b",
             this.createList(
                 Lists.of(
-                    CsvTsvStringListElement.string("a"),
-                    CsvTsvStringListElement.stringLineBreak("c")
+                    DelimiterStringListImplElement.string("a"),
+                    DelimiterStringListImplElement.stringLineBreak("c")
                 )
             )
         );
@@ -230,8 +230,8 @@ public abstract class CsvTsvStringListTestCase<T extends CsvTsvStringList<T>> im
             1,
             this.createList(
                 Lists.of(
-                    CsvTsvStringListElement.string("a"),
-                    CsvTsvStringListElement.stringLineBreak("c")
+                    DelimiterStringListImplElement.string("a"),
+                    DelimiterStringListImplElement.stringLineBreak("c")
                 )
             )
         );
@@ -254,8 +254,8 @@ public abstract class CsvTsvStringListTestCase<T extends CsvTsvStringList<T>> im
             ),
             this.createList(
                 Lists.of(
-                    CsvTsvStringListElement.string("a"),
-                    CsvTsvStringListElement.stringLineBreak("d")
+                    DelimiterStringListImplElement.string("a"),
+                    DelimiterStringListImplElement.stringLineBreak("d")
                 )
             )
         );
@@ -279,8 +279,8 @@ public abstract class CsvTsvStringListTestCase<T extends CsvTsvStringList<T>> im
             ).contains(string),
             this.createList(
                 Lists.of(
-                    CsvTsvStringListElement.string("a"),
-                    CsvTsvStringListElement.stringLineBreak("d")
+                    DelimiterStringListImplElement.string("a"),
+                    DelimiterStringListImplElement.stringLineBreak("d")
                 )
             )
         );
@@ -301,10 +301,10 @@ public abstract class CsvTsvStringListTestCase<T extends CsvTsvStringList<T>> im
             2,
             this.createList(
                 Lists.of(
-                    CsvTsvStringListElement.string("a"),
-                    CsvTsvStringListElement.string("c"),
-                    CsvTsvStringListElement.stringLineBreak("b"),
-                    CsvTsvStringListElement.string("d")
+                    DelimiterStringListImplElement.string("a"),
+                    DelimiterStringListImplElement.string("c"),
+                    DelimiterStringListImplElement.stringLineBreak("b"),
+                    DelimiterStringListImplElement.string("d")
                 )
             )
         );
@@ -463,12 +463,12 @@ public abstract class CsvTsvStringListTestCase<T extends CsvTsvStringList<T>> im
     private T createList(final String... strings) {
         return this.createList(
             Arrays.stream(strings)
-                .map(CsvTsvStringListElement::string)
+                .map(DelimiterStringListImplElement::string)
                 .collect(Collectors.toList())
         );
     }
 
-    abstract T createList(final List<CsvTsvStringListElement> strings);
+    abstract T createList(final List<DelimiterStringListImplElement> strings);
 
     @Override
     public T createList() {
@@ -807,8 +807,8 @@ public abstract class CsvTsvStringListTestCase<T extends CsvTsvStringList<T>> im
             0,
             this.createList(
                 Lists.of(
-                    CsvTsvStringListElement.stringLineBreak("a"),
-                    CsvTsvStringListElement.string("b")
+                    DelimiterStringListImplElement.stringLineBreak("a"),
+                    DelimiterStringListImplElement.string("b")
                 )
             )
         );
@@ -853,8 +853,8 @@ public abstract class CsvTsvStringListTestCase<T extends CsvTsvStringList<T>> im
             1,
             this.createList(
                 Lists.of(
-                    CsvTsvStringListElement.stringLineBreak("a"),
-                    CsvTsvStringListElement.string("b")
+                    DelimiterStringListImplElement.stringLineBreak("a"),
+                    DelimiterStringListImplElement.string("b")
                 )
             )
         );

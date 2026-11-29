@@ -17,14 +17,14 @@
 
 package walkingkooka.collect.list;
 
-final class CsvTsvStringListElementStringLineBreak extends CsvTsvStringListElement {
+final class DelimiterStringListImplElementStringLineBreak extends DelimiterStringListImplElement {
 
-    CsvTsvStringListElementStringLineBreak(final String string) {
+    DelimiterStringListImplElementStringLineBreak(final String string) {
         super(string);
     }
 
     @Override
-    CsvTsvStringListElementStringLineBreak replaceString(final String string) {
-        return new CsvTsvStringListElementStringLineBreak(string);
+    DelimiterStringListImplElementStringLineBreak replaceString(final String string) {
+        return new DelimiterStringListImplElementStringLineBreak(string);
     }
 }

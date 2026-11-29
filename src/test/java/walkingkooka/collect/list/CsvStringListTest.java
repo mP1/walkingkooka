@@ -26,7 +26,7 @@ import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class CsvStringListTest extends CsvTsvStringListTestCase<CsvStringList>
+public final class CsvStringListTest extends DelimiterStringListImplTestCase<CsvStringList>
     implements ThrowableTesting {
 
     @Override
@@ -35,7 +35,7 @@ public final class CsvStringListTest extends CsvTsvStringListTestCase<CsvStringL
     }
 
     @Override
-    CsvStringList createList(final List<CsvTsvStringListElement> strings) {
+    CsvStringList createList(final List<DelimiterStringListImplElement> strings) {
         return new CsvStringList(strings);
     }
 

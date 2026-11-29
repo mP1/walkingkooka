@@ -20,10 +20,10 @@ package walkingkooka.collect.list;
 
 import walkingkooka.reflect.PackagePrivateClassTesting;
 
-public final class CsvTsvStringListElementStringLineBreakTest implements PackagePrivateClassTesting<CsvTsvStringListElementStringLineBreak> {
+public final class DelimiterStringListImplElementStringLineBreakTest implements PackagePrivateClassTesting<DelimiterStringListImplElementStringLineBreak> {
 
     @Override
-    public Class<CsvTsvStringListElementStringLineBreak> type() {
-        return CsvTsvStringListElementStringLineBreak.class;
+    public Class<DelimiterStringListImplElementStringLineBreak> type() {
+        return DelimiterStringListImplElementStringLineBreak.class;
     }
 }
