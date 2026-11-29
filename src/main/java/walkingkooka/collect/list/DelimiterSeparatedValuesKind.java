@@ -351,13 +351,14 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
                 }
 
                 unescaped = CharSequences.subSequence(
-                    text.replace(
+                        text,
+                        1,
+                        -1
+                    ).toString()
+                    .replace(
                         DOUBLE_DOUBLE_QUOTE_STRING,
                         DOUBLE_QUOTE_STRING
-                    ),
-                    1,
-                    -1
-                ).toString();
+                    );
             } else {
                 unescaped = text;
             }
