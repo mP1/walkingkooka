@@ -17,13 +17,12 @@
 
 package walkingkooka.collect.list;
 
-import walkingkooka.Cast;
 import walkingkooka.reflect.PublicClassTesting;
 
-public final class DelimiterStringImmutableListTesting2Test implements PublicClassTesting<DelimiterStringImmutableListTesting2<?>> {
+public final class DelimiterStringListTestingTest implements PublicClassTesting<DelimiterStringListTesting> {
 
     @Override
-    public Class<DelimiterStringImmutableListTesting2<?>> type() {
-        return Cast.to(DelimiterStringImmutableListTesting2.class);
+    public Class<DelimiterStringListTesting> type() {
+        return DelimiterStringListTesting.class;
     }
 }

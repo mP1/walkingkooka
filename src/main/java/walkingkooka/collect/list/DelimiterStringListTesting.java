@@ -19,6 +19,6 @@ package walkingkooka.collect.list;
 
 import walkingkooka.text.HasTextWithSeparatorTesting;
 
-public interface DelimiterStringImmutableListTesting extends StringLikeListTesting,
+public interface DelimiterStringListTesting extends StringLikeListTesting,
     HasTextWithSeparatorTesting {
 }
