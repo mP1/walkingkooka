@@ -22,13 +22,12 @@ import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.predicate.PredicateTesting2;
-import walkingkooka.reflect.ClassTesting;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PublicClassTesting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class GlobPatternTest implements ClassTesting<GlobPattern>,
+public final class GlobPatternTest implements PublicClassTesting<GlobPattern>,
     HashCodeEqualsDefinedTesting2<GlobPattern>,
     PredicateTesting2<GlobPattern, CharSequence>,
     HasTextTesting,
@@ -986,10 +985,5 @@ public final class GlobPatternTest implements ClassTesting<GlobPattern>,
     @Override
     public Class<GlobPattern> type() {
         return GlobPattern.class;
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PUBLIC;
     }
 }
