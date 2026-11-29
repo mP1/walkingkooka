@@ -153,9 +153,11 @@ public interface ImmutableList<E> extends List<E>,
 
     /**
      * Validates parameters and returns this if the from and to match this list.
+     * <br>
+     * If the from and to do not match a {@link UnsupportedOperationException} will be thrown.
      */
-    default ImmutableList<E> subListMaybeSame(final int from,
-                                              final int to) {
+    default ImmutableList<E> subListMaybeSameOrFail(final int from,
+                                                    final int to) {
         if (from < 0) {
             throw new IndexOutOfBoundsException("Invalid from index " + from + " < 0");
         }
