@@ -48,6 +48,16 @@ public final class CsvStringListTest extends CsvTsvStringListTestCase<CsvStringL
         );
     }
 
+    // HasDelimiterSeparatedValuesKind..................................................................................
+
+    @Test
+    public void testDelimiterSeparatedValuesKind() {
+        this.delimiterSeparatedValuesKindAndCheck(
+            this.createList(),
+            DelimiterSeparatedValuesKind.COMMA
+        );
+    }
+
     // ParseString......................................................................................................
 
     @Test
