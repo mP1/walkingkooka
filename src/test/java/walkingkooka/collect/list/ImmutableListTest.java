@@ -97,6 +97,43 @@ public final class ImmutableListTest implements ImmutableListTesting<ImmutableLi
         );
     }
 
+    @Test
+    public void testSubListDifferentFromAndTo() {
+        final List<String> list = Lists.of(
+            "Hello",
+            "World",
+            "333"
+        );
+
+        this.subListAndCheck(
+            new TestSharedImmutableList(list) {
+                @Override
+                public TestImmutableList subList(final int from,
+                                                 final int to) {
+                    return (TestImmutableList)
+                        this.subListMaybeSame(
+                            from,
+                            to,
+                            () -> new TestImmutableList(
+                                this.list.subList(
+                                    from,
+                                    to
+                                )
+                            )
+                        );
+                }
+            },
+            0,
+            1,
+            new TestImmutableList(
+                list.subList(
+                    0,
+                    1
+                )
+            )
+        );
+    }
+
     @Override
     public ImmutableList<String> createList() {
         return new TestImmutableList(
@@ -104,27 +141,44 @@ public final class ImmutableListTest implements ImmutableListTesting<ImmutableLi
         );
     }
 
-    private static final class TestImmutableList extends AbstractList<String> implements ImmutableList<String> {
+    private static final class TestImmutableList extends TestSharedImmutableList {
 
         TestImmutableList(final List<String> list) {
+            super(list);
+        }
+
+        @Override
+        public TestImmutableList subList(final int from,
+                                         final int to) {
+            return (TestImmutableList)
+                this.subListMaybeSameOrFail(
+                    from,
+                    to
+                );
+        }
+    }
+
+    abstract static class TestSharedImmutableList extends AbstractList<String> implements ImmutableList<String> {
+
+        TestSharedImmutableList(final List<String> list) {
             super();
             this.list = list;
         }
 
         @Override
-        public String get(int index) {
+        public final String get(int index) {
             return this.list.get(index);
         }
 
         @Override
-        public int size() {
+        public final int size() {
             return this.list.size();
         }
 
-        private final List<String> list;
+        final List<String> list;
 
         @Override
-        public ImmutableList<String> setElements(final Collection<String> elements) {
+        public final ImmutableList<String> setElements(final Collection<String> elements) {
             return this.equals(elements) ?
                 this :
                 new TestImmutableList(
@@ -133,45 +187,36 @@ public final class ImmutableListTest implements ImmutableListTesting<ImmutableLi
         }
 
         @Override
-        public ImmutableList<String> subList(final int from,
-                                             final int to) {
-            return this.subListMaybeSameOrFail(
-                from,
-                to
-            );
-        }
-
-        @Override
-        public ImmutableList<String> setElementsFailIfDifferent(final Collection<String> elements) {
+        public final ImmutableList<String> setElementsFailIfDifferent(final Collection<String> elements) {
             throw new UnsupportedOperationException();
         }
 
         @Override
-        public ImmutableList<String> swap(final int left,
-                                          final int right) {
+        public final ImmutableList<String> swap(final int left,
+                                                final int right) {
             throw new UnsupportedOperationException();
         }
 
         @Override
-        public ImmutableList<String> concat(final String element) {
+        public final ImmutableList<String> concat(final String element) {
             throw new UnsupportedOperationException();
         }
 
         @Override
-        public ImmutableList<String> concatAll(final Collection<String> elements) {
+        public final ImmutableList<String> concatAll(final Collection<String> elements) {
             Objects.requireNonNull(elements, "elements");
 
             throw new UnsupportedOperationException();
         }
 
         @Override
-        public ImmutableList<String> replace(final int index,
-                                             final String element) {
+        public final ImmutableList<String> replace(final int index,
+                                                   final String element) {
             throw new UnsupportedOperationException();
         }
 
         @Override
-        public ImmutableList<String> deleteAtIndex(final int index) {
+        public final ImmutableList<String> deleteAtIndex(final int index) {
             throw new UnsupportedOperationException();
         }
 
@@ -181,23 +226,26 @@ public final class ImmutableListTest implements ImmutableListTesting<ImmutableLi
         }
 
         @Override
-        public ImmutableList<String> deleteAll(final Collection<String> elements) {
+        public final ImmutableList<String> deleteAll(final Collection<String> elements) {
             Objects.requireNonNull(elements, "elements");
 
             throw new UnsupportedOperationException();
         }
 
         @Override
-        public ImmutableList<String> deleteIf(final Predicate<? super String> predicate) {
+        public final ImmutableList<String> deleteIf(final Predicate<? super String> predicate) {
             Objects.requireNonNull(predicate, "predicate");
 
             throw new UnsupportedOperationException();
         }
 
         @Override
-        public List<String> toList() {
+        public final List<String> toList() {
             return new ArrayList<>(this.list);
         }
+
+        abstract public TestSharedImmutableList subList(final int from,
+                                                        final int to);
     }
 
     // class............................................................................................................
