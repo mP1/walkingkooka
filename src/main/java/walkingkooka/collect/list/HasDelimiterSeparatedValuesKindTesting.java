@@ -21,8 +21,8 @@ import walkingkooka.test.Testing;
 
 public interface HasDelimiterSeparatedValuesKindTesting extends Testing {
 
-    default void hasDelimiterSeparatedValuesKindAndCheck(final HasDelimiterSeparatedValuesKind has,
-                                                         final DelimiterSeparatedValuesKind<?> expected) {
+    default void delimiterSeparatedValuesKindAndCheck(final HasDelimiterSeparatedValuesKind has,
+                                                      final DelimiterSeparatedValuesKind<?> expected) {
         this.checkEquals(
             expected,
             has.delimiterSeparatedValuesKind(),
