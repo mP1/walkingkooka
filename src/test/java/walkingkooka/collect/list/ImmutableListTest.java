@@ -135,7 +135,7 @@ public final class ImmutableListTest implements ImmutableListTesting<ImmutableLi
         @Override
         public ImmutableList<String> subList(final int from,
                                              final int to) {
-            return this.subListMaybeSame(
+            return this.subListMaybeSameOrFail(
                 from,
                 to
             );
