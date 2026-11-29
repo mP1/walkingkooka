@@ -372,7 +372,9 @@ final public class ToStringBuilderTest extends ToStringBuilderTestCase<ToStringB
         final ToStringBuilder builder = ToStringBuilder.empty()
             .disable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
             .label("label1")
-            .value(false);
+            .value(
+                Optional.of(false)
+            );
 
         this.buildAndCheck(
             builder,
@@ -385,7 +387,9 @@ final public class ToStringBuilderTest extends ToStringBuilderTestCase<ToStringB
         final ToStringBuilder builder = ToStringBuilder.empty()
             .disable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
             .label("label1")
-            .value(true);
+            .value(
+                Optional.of(true)
+            );
 
         this.buildAndCheck(
             builder,
@@ -411,7 +415,9 @@ final public class ToStringBuilderTest extends ToStringBuilderTestCase<ToStringB
         final ToStringBuilder builder = ToStringBuilder.empty()
             .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
             .label("label1")
-            .value(false);
+            .value(
+                Optional.of(false)
+            );
 
         this.buildAndCheck(
             builder,
@@ -424,7 +430,9 @@ final public class ToStringBuilderTest extends ToStringBuilderTestCase<ToStringB
         final ToStringBuilder builder = ToStringBuilder.empty()
             .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
             .label("label1")
-            .value(true);
+            .value(
+                Optional.of(true)
+            );
 
         this.buildAndCheck(
             builder,
