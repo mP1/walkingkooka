@@ -29,6 +29,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
@@ -158,6 +159,22 @@ public interface ImmutableList<E> extends List<E>,
      */
     default ImmutableList<E> subListMaybeSameOrFail(final int from,
                                                     final int to) {
+        return this.subListMaybeSame(
+            from,
+            to,
+            () -> {
+                throw new UnsupportedOperationException();
+            }
+        );
+    }
+
+    /**
+     * Verifies the from and to parameters, returning this if they match otherwise calls the {@link Supplier},
+     * which is assumed to return a new {@link ImmutableList}.
+     */
+    default ImmutableList<E> subListMaybeSame(final int from,
+                                              final int to,
+                                              final Supplier<ImmutableList<E>> setter) {
         if (from < 0) {
             throw new IndexOutOfBoundsException("Invalid from index " + from + " < 0");
         }
@@ -171,11 +188,9 @@ public interface ImmutableList<E> extends List<E>,
             throw new IndexOutOfBoundsException("Invalid to index " + to + " > " + size);
         }
 
-        if (from == 0 && to == size) {
-            return this;
-        }
-
-        throw new UnsupportedOperationException();
+        return from == 0 && to == size ?
+            this :
+            setter.get();
     }
 
     /**
