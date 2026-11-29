@@ -283,6 +283,15 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
         );
     }
 
+    @Test
+    public void testUnescapeWithDoubleQuotedEmptyQuotedString() {
+        this.unescapeAndCheck(
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"\"\"\"\"\"",
+            "\"\""
+        );
+    }
+
     private void unescapeAndCheck(final DelimiterSeparatedValuesKind<?> kind,
                                   final String string,
                                   final String expected) {
@@ -290,6 +299,55 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
             expected,
             kind.unescape(string),
             () -> string
+        );
+    }
+
+    @Test
+    public void testEscapeAndUnescapeWithEmptyString() {
+        this.escapeAndUnescapeAndCheck(
+            DelimiterSeparatedValuesKind.COMMA,
+            ""
+        );
+    }
+
+    @Test
+    public void testEscapeAndUnescapeWithLetters() {
+        this.escapeAndUnescapeAndCheck(
+            DelimiterSeparatedValuesKind.COMMA,
+            "abc"
+        );
+    }
+
+    @Test
+    public void testEscapeAndUnescapeWithDoubleQuote() {
+        this.escapeAndUnescapeAndCheck(
+            DelimiterSeparatedValuesKind.COMMA,
+            "\""
+        );
+    }
+
+    @Test
+    public void testEscapeAndUnescapeWithDoubleQuoteSpace() {
+        this.escapeAndUnescapeAndCheck(
+            DelimiterSeparatedValuesKind.COMMA,
+            "\" "
+        );
+    }
+
+    @Test
+    public void testEscapeAndUnescapeWithDoubleQuoteDoubleQuote() {
+        this.escapeAndUnescapeAndCheck(
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"\""
+        );
+    }
+
+    private void escapeAndUnescapeAndCheck(final DelimiterSeparatedValuesKind<?> kind,
+                                           final String string) {
+        this.unescapeAndCheck(
+            kind,
+            kind.escape(string),
+            string
         );
     }
     
