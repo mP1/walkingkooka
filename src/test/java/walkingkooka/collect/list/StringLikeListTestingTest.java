@@ -18,11 +18,13 @@
 package walkingkooka.collect.list;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class StringLikeListTestingTest implements StringLikeListTesting,
+public final class StringLikeListTestingTest implements PublicClassTesting<StringLikeListTesting>,
+    StringLikeListTesting,
     ThrowableTesting {
 
     @Test
@@ -65,5 +67,12 @@ public final class StringLikeListTestingTest implements StringLikeListTesting,
             ),
             "Length 2 of \"value\" expected 1 = \"AB\""
         );
+    }
+
+    // class............................................................................................................
+
+    @Override
+    public Class<StringLikeListTesting> type() {
+        return StringLikeListTesting.class;
     }
 }
