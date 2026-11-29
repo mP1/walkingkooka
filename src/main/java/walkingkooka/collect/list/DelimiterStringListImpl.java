@@ -169,14 +169,16 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
     @Override
     public final T subList(final int from,
                            final int to) {
-        return 0 == from && this.size() == to ?
-            (T) this :
-            this.replaceStrings(
+        return (T) this.subListMaybeSame(
+            from,
+            to,
+            () -> this.replaceStrings(
                 this.strings.subList(
                     from,
                     to
                 )
-            );
+            )
+        );
     }
 
     abstract T setCsvStringList(final CsvStringList csvStringList);
