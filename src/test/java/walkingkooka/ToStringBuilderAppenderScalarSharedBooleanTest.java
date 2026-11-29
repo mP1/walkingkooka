@@ -86,6 +86,48 @@ public final class ToStringBuilderAppenderScalarSharedBooleanTest extends ToStri
         return "true";
     }
 
+    @Test
+    public void testDisabledSkipIfDefaultsFalseValue() {
+        this.buildAndCheck(
+            this.builder()
+                .disable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+                .value(false),
+            "false"
+        );
+    }
+
+    @Test
+    public void testDisabledSkipIfDefaultsTrueValue() {
+        this.buildAndCheck(
+            this.builder()
+                .disable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+                .value(true),
+            "true"
+        );
+    }
+
+    @Test
+    public void testDisabledSkipIfDefaultsLabelFalseValue() {
+        this.buildAndCheck(
+            this.builder()
+                .disable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+                .label(LABEL1)
+                .value(false),
+            "Label1< LABEL1-SEPARATOR >false"
+        );
+    }
+
+    @Test
+    public void testDisabledSkipIfDefaultsLabelTrueValue() {
+        this.buildAndCheck(
+            this.builder()
+                .disable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+                .label(LABEL1)
+                .value(true),
+            "Label1< LABEL1-SEPARATOR >true"
+        );
+    }
+
     // ClassTesting......................................................................................................
 
     @Override
