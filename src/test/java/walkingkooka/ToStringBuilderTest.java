@@ -28,6 +28,7 @@ import java.lang.reflect.Modifier;
 import java.math.BigDecimal;
 import java.util.Enumeration;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
@@ -311,6 +312,192 @@ final public class ToStringBuilderTest extends ToStringBuilderTestCase<ToStringB
             length,
             builder.globalLength,
             "globalLength"
+        );
+    }
+
+    // List.............................................................................................................
+
+    @Test
+    public void testListEmpty() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .disable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .label("label1")
+            .value(Lists.empty());
+
+        this.buildAndCheck(
+            builder,
+            "label1="
+        );
+    }
+
+    @Test
+    public void testListEmptySkipIfDefaultValue() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .label("label1")
+            .value(Lists.empty());
+
+        this.buildAndCheck(
+            builder,
+            ""
+        );
+    }
+
+    @Test
+    public void testListIncludesNull() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .disable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .label("label1")
+            .value(
+                Lists.of((String) null)
+            );
+
+        this.buildAndCheck(
+            builder,
+            "label1=null"
+        );
+    }
+
+    @Test
+    public void testListIncludesNonNull() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .label("label1")
+            .value("hello");
+
+        this.buildAndCheck(
+            builder,
+            "label1=\"hello\""
+        );
+    }
+
+    @Test
+    public void testListBooleanFalse() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .disable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .label("label1")
+            .value(
+                List.of(false)
+            );
+
+        this.buildAndCheck(
+            builder,
+            "label1=false"
+        );
+    }
+
+    @Test
+    public void testListBooleanTrue() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .disable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .label("label1")
+            .value(
+                List.of(true)
+            );
+
+        this.buildAndCheck(
+            builder,
+            "label1=true"
+        );
+    }
+
+    @Test
+    public void testListNullSkipDefaults() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .label("label1")
+            .value((Object) null);
+
+        this.buildAndCheck(
+            builder,
+            ""
+        );
+    }
+
+    @Test
+    public void testListFalseSkipDefaults() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .label("label1")
+            .value(
+                List.of(false)
+            );
+
+        this.buildAndCheck(
+            builder,
+            "label1=false"
+        );
+    }
+
+    @Test
+    public void testListTrueSkipDefaults() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .label("label1")
+            .value(
+                List.of(true)
+            );
+
+        this.buildAndCheck(
+            builder,
+            "label1=true"
+        );
+    }
+
+    @Test
+    public void testListZeroSkipDefaults() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .label("label1")
+            .value(
+                List.of(0)
+            );
+
+        this.buildAndCheck(
+            builder,
+            "label1=0"
+        );
+    }
+
+    @Test
+    public void testListNonZeroSkipDefaults() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .label("label1")
+            .value(
+                List.of(123)
+            );
+
+        this.buildAndCheck(
+            builder,
+            "label1=123"
+        );
+    }
+
+    @Test
+    public void testListWithoutLabelZeroSkipDefaults() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .value(
+                List.of(0)
+            );
+
+        this.buildAndCheck(
+            builder,
+            "0"
+        );
+    }
+
+    @Test
+    public void testListWithoutLabelNonZeroSkipDefaults() {
+        final ToStringBuilder builder = ToStringBuilder.empty()
+            .enable(ToStringBuilderOption.SKIP_IF_DEFAULT_VALUE)
+            .value(
+                List.of(123)
+            );
+
+        this.buildAndCheck(
+            builder,
+            "123"
         );
     }
 
