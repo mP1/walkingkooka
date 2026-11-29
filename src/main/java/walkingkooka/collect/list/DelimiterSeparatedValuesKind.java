@@ -31,12 +31,12 @@ import java.util.function.Function;
  * An enumeration with type safe methods to parse, fetch an empty instance and get the actual separator character.
  * Possible new entries include SEMI-COLON and PIPE.
  */
-public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
+public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImpl<T>> {
 
     public final static DelimiterSeparatedValuesKind<CsvStringList> COMMA = new DelimiterSeparatedValuesKind<CsvStringList>(
         ',',
         CsvStringList.EMPTY::setElements,
-        (final List<CsvTsvStringListElement> elements) -> elements.isEmpty() ?
+        (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
             CsvStringList.EMPTY :
             new CsvStringList(elements),
         CsvStringList.EMPTY
@@ -45,7 +45,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
     public final static DelimiterSeparatedValuesKind<TsvStringList> TAB = new DelimiterSeparatedValuesKind<TsvStringList>(
         '\t',
         TsvStringList.EMPTY::setElements,
-        (final List<CsvTsvStringListElement> elements) -> elements.isEmpty() ?
+        (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
             TsvStringList.EMPTY :
             new TsvStringList(elements),
         TsvStringList.EMPTY
@@ -53,7 +53,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
 
     private DelimiterSeparatedValuesKind(final char character,
                                          final Function<List<String>, T> setElements,
-                                         final Function<List<CsvTsvStringListElement>, T> newInstance,
+                                         final Function<List<DelimiterStringListImplElement>, T> newInstance,
                                          final T empty) {
         super();
         this.character = character;
@@ -85,7 +85,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
         Objects.requireNonNull(text, "text");
 
         final char separatorChar = this.character;
-        final List<CsvTsvStringListElement> strings = Lists.array();
+        final List<DelimiterStringListImplElement> strings = Lists.array();
 
         final int MODE_FIRST_CHAR_AFTER_DELIMITER = 1;
         final int MODE_FIRST_CHAR_AFTER_NL = 2;
@@ -116,7 +116,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
                     switch (c) {
                         case CR_CHAR:
                             strings.add(
-                                CsvTsvStringListElement.stringLineBreak("")
+                                DelimiterStringListImplElement.stringLineBreak("")
                             );
 
                             mode = MODE_NL_OR_FIRST_CHAR;
@@ -125,7 +125,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
                             mode = MODE_FIRST_CHAR_AFTER_NL;
 
                             strings.add(
-                                CsvTsvStringListElement.stringLineBreak("")
+                                DelimiterStringListImplElement.stringLineBreak("")
                             );
                             break;
                         case DOUBLE_QUOTE_CHAR:
@@ -137,7 +137,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
                                 mode = MODE_FIRST_CHAR_AFTER_DELIMITER;
 
                                 strings.add(
-                                    CsvTsvStringListElement.string("")
+                                    DelimiterStringListImplElement.string("")
                                 );
                             } else {
                                 element = new StringBuilder()
@@ -166,7 +166,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
                             break;
                         case CR_CHAR:
                             strings.add(
-                                CsvTsvStringListElement.stringLineBreak(
+                                DelimiterStringListImplElement.stringLineBreak(
                                     element.toString()
                                 )
                             );
@@ -175,7 +175,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
                             break;
                         case NL_CHAR:
                             strings.add(
-                                CsvTsvStringListElement.stringLineBreak(
+                                DelimiterStringListImplElement.stringLineBreak(
                                     element.toString()
                                 )
                             );
@@ -186,7 +186,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
                             if (separatorChar == c) {
                                 // quote was terminating
                                 strings.add(
-                                    CsvTsvStringListElement.string(
+                                    DelimiterStringListImplElement.string(
                                         element.toString()
                                     )
                                 );
@@ -210,7 +210,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
                             );
                         case CR_CHAR:
                             strings.add(
-                                CsvTsvStringListElement.stringLineBreak(
+                                DelimiterStringListImplElement.stringLineBreak(
                                     element.toString()
                                 )
                             );
@@ -219,7 +219,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
                             break;
                         case NL_CHAR:
                             strings.add(
-                                CsvTsvStringListElement.stringLineBreak(
+                                DelimiterStringListImplElement.stringLineBreak(
                                     element.toString()
                                 )
                             );
@@ -228,7 +228,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
                         default:
                             if (separatorChar == c) {
                                 strings.add(
-                                    CsvTsvStringListElement.string(
+                                    DelimiterStringListImplElement.string(
                                         element.toString()
                                     )
                                 );
@@ -263,7 +263,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
                 // last character was COMMA or TSV insert empty String
                 if (0 != i) {
                     strings.add(
-                        CsvTsvStringListElement.string("")
+                        DelimiterStringListImplElement.string("")
                     );
                 }
                 break;
@@ -272,7 +272,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
             case MODE_TERMINATING_QUOTE:
             case MODE_RAW_TEXT:
                 strings.add(
-                    CsvTsvStringListElement.string(element.toString())
+                    DelimiterStringListImplElement.string(element.toString())
                 );
                 break;
             default:
@@ -296,7 +296,7 @@ public final class DelimiterSeparatedValuesKind<T extends CsvTsvStringList<T>> {
 
     private final static char DOUBLE_QUOTE_CHAR = '"';
 
-    private final Function<List<CsvTsvStringListElement>, T> newInstance;
+    private final Function<List<DelimiterStringListImplElement>, T> newInstance;
 
     public T empty() {
         return this.empty;

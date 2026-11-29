@@ -17,12 +17,18 @@
 
 package walkingkooka.collect.list;
 
+import walkingkooka.Cast;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 
-public final class CsvTsvStringListElementTest implements PackagePrivateClassTesting<CsvTsvStringListElement> {
+public final class DelimiterStringListImplTest implements PackagePrivateClassTesting<DelimiterStringListImpl<?>> {
 
     @Override
-    public Class<CsvTsvStringListElement> type() {
-        return CsvTsvStringListElement.class;
+    public void testAllMethodsVisibility() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public Class<DelimiterStringListImpl<?>> type() {
+        return Cast.to(DelimiterStringListImpl.class);
     }
 }

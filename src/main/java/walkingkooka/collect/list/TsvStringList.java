@@ -36,7 +36,7 @@ import java.util.stream.Collectors;
  * The {@link #parse(String)} is provided and honours the RFC transforming the provided text into a {@link CsvStringList}
  * instance.
  */
-public final class TsvStringList extends CsvTsvStringList<TsvStringList> {
+public final class TsvStringList extends DelimiterStringListImpl<TsvStringList> {
 
     /**
      * An empty {@link TsvStringList}
@@ -57,7 +57,7 @@ public final class TsvStringList extends CsvTsvStringList<TsvStringList> {
         return EMPTY.replaceStrings(
             list.stream()
                 .map(
-                    (T value) -> CsvTsvStringListElement.string(
+                    (T value) -> DelimiterStringListImplElement.string(
                         Objects.requireNonNull(
                             mapper.apply(value),
                             "Mapper returned null"
@@ -77,7 +77,7 @@ public final class TsvStringList extends CsvTsvStringList<TsvStringList> {
     }
 
     // @VisibleForTesting
-    TsvStringList(final List<CsvTsvStringListElement> strings) {
+    TsvStringList(final List<DelimiterStringListImplElement> strings) {
         super(strings);
     }
 
@@ -92,7 +92,7 @@ public final class TsvStringList extends CsvTsvStringList<TsvStringList> {
     }
 
     @Override
-    TsvStringList replaceStrings(final List<CsvTsvStringListElement> strings) {
+    TsvStringList replaceStrings(final List<DelimiterStringListImplElement> strings) {
         return strings.isEmpty() ?
             EMPTY :
             new TsvStringList(strings);

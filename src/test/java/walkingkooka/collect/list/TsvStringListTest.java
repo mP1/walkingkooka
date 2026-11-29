@@ -25,14 +25,14 @@ import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-public final class TsvStringListTest extends CsvTsvStringListTestCase<TsvStringList> {
+public final class TsvStringListTest extends DelimiterStringListImplTestCase<TsvStringList> {
 
     public TsvStringList empty() {
         return TsvStringList.EMPTY;
     }
 
     @Override
-    TsvStringList createList(final List<CsvTsvStringListElement> strings) {
+    TsvStringList createList(final List<DelimiterStringListImplElement> strings) {
         return new TsvStringList(strings);
     }
 
