@@ -81,6 +81,22 @@ public final class ImmutableListTest implements ImmutableListTesting<ImmutableLi
         );
     }
 
+    @Test
+    public void testSubListDifferentFromAndToFails() {
+        assertThrows(
+            UnsupportedOperationException.class,
+            () -> new TestImmutableList(
+                Lists.of(
+                    "Hello",
+                    "World"
+                )
+            ).subList(
+                0,
+                1
+            )
+        );
+    }
+
     @Override
     public ImmutableList<String> createList() {
         return new TestImmutableList(
