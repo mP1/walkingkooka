@@ -70,12 +70,15 @@ public final class BooleanList extends AbstractList<Boolean>
     @Override
     public BooleanList subList(final int from,
                                final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceBoolean(
-                this.booleans.subList(
-                    from,
-                    to
+        return (BooleanList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceBoolean(
+                    this.booleans.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
