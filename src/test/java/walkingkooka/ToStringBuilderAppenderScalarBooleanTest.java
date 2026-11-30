@@ -21,21 +21,21 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-public final class ToStringBuilderAppenderScalarSharedBooleanTest extends ToStringBuilderAppenderScalarTestCase<ToStringBuilderAppenderScalarSharedBoolean, Boolean> {
+public final class ToStringBuilderAppenderScalarBooleanTest extends ToStringBuilderAppenderScalarTestCase<ToStringBuilderAppenderScalarBoolean, Boolean> {
 
     @Test
     public void testWithTrueSingleton() {
         assertSame(
-            ToStringBuilderAppenderScalarSharedBoolean.with(true),
-            ToStringBuilderAppenderScalarSharedBoolean.with(true)
+            ToStringBuilderAppenderScalarBoolean.with(true),
+            ToStringBuilderAppenderScalarBoolean.with(true)
         );
     }
 
     @Test
     public void testWithFalseSingleton() {
         assertSame(
-            ToStringBuilderAppenderScalarSharedBoolean.with(false),
-            ToStringBuilderAppenderScalarSharedBoolean.with(false)
+            ToStringBuilderAppenderScalarBoolean.with(false),
+            ToStringBuilderAppenderScalarBoolean.with(false)
         );
     }
     
@@ -128,10 +128,33 @@ public final class ToStringBuilderAppenderScalarSharedBooleanTest extends ToStri
         );
     }
 
+    @Test
+    public void testEnabledSkipIfDefaultsLabelTrueFalse() {
+        this.buildAndCheck(
+            this.builder()
+                .label(LABEL1) // only includes label because SKIP_IF_DEFAULT_VALUE
+                .value(true)
+                .value(false), // not included because SKIP_IF_DEFAULT_VALUE
+            "Label1"
+        );
+    }
+
+    @Test
+    public void testEnabledSkipIfDefaultsLabelTrueFalseTrue() {
+        this.buildAndCheck(
+            this.builder()
+                .label(LABEL1)
+                .value(true)
+                .value(false)
+                .value(true),
+            "Label1< SEPARATOR >true"
+        );
+    }
+
     // ClassTesting......................................................................................................
 
     @Override
-    public Class<ToStringBuilderAppenderScalarSharedBoolean> type() {
-        return ToStringBuilderAppenderScalarSharedBoolean.class;
+    public Class<ToStringBuilderAppenderScalarBoolean> type() {
+        return ToStringBuilderAppenderScalarBoolean.class;
     }
 }
