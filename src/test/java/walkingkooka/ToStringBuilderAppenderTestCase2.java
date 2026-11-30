@@ -189,6 +189,22 @@ public abstract class ToStringBuilderAppenderTestCase2<A extends ToStringBuilder
     }
 
     @Test
+    public final void testLabelValue() {
+        final ToStringBuilder b = this.builder();
+
+        b.label(LABEL1);
+        this.value(
+            b,
+            this.value1()
+        );
+
+        this.buildAndCheck(
+            b,
+            LABEL1 + LABEL_SEPARATOR + this.value1ToString()
+        );
+    }
+
+    @Test
     public final void testLabelValueValue() {
         final ToStringBuilder b = this.builder();
 
