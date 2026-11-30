@@ -374,7 +374,7 @@ abstract class ToStringBuilderAppender<V> {
             final int beforeLabelLength = buffer.length();
 
             final ToStringBuilderMode mode = builder.mode;
-
+            mode.beforeLabel(builder);
             builder.appendLabel(builder.label);
 
             final String after = this.beforeValue(builder);

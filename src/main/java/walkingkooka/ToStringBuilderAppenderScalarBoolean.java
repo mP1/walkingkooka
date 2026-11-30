@@ -44,6 +44,7 @@ final class ToStringBuilderAppenderScalarBoolean extends ToStringBuilderAppender
 
             final int beforeLabelLength = buffer.length();
 
+            builder.mode.beforeLabel(builder);
             builder.append(builder.label);
 
             final String after = this.beforeValue(builder);

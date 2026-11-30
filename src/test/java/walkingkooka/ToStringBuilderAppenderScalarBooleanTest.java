@@ -151,6 +151,18 @@ public final class ToStringBuilderAppenderScalarBooleanTest extends ToStringBuil
         );
     }
 
+    @Test
+    public void testEnabledSkipIfDefaultsLabelTrueLabelTrue() {
+        this.buildAndCheck(
+            this.builder()
+                .label(LABEL1)
+                .value(true)
+                .label(LABEL2)
+                .value(true),
+            "Label1< SEPARATOR >label2"
+        );
+    }
+
     // ClassTesting......................................................................................................
 
     @Override
