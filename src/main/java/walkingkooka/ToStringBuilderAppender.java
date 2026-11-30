@@ -38,10 +38,10 @@ abstract class ToStringBuilderAppender<V> {
     }
 
     /**
-     * {@see ToStringBuilderAppenderScalarSharedBoolean}
+     * {@see ToStringBuilderAppenderScalarBoolean}
      */
     static ToStringBuilderAppender<?> booleanValue(final Boolean value) {
-        return ToStringBuilderAppenderScalarSharedBoolean.with(value);
+        return ToStringBuilderAppenderScalarBoolean.with(value);
     }
 
     /**

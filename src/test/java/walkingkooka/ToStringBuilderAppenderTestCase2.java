@@ -163,7 +163,9 @@ public abstract class ToStringBuilderAppenderTestCase2<A extends ToStringBuilder
 
         this.buildAndCheck(
             b,
-            LABEL1 + LABEL_SEPARATOR + this.value1ToString()
+            this instanceof ToStringBuilderAppenderScalarBooleanTest ?
+                LABEL1 :
+                LABEL1 + LABEL_SEPARATOR + this.value1ToString()
         );
     }
 
@@ -200,7 +202,9 @@ public abstract class ToStringBuilderAppenderTestCase2<A extends ToStringBuilder
 
         this.buildAndCheck(
             b,
-            LABEL1 + LABEL_SEPARATOR + this.value1ToString()
+            this instanceof ToStringBuilderAppenderScalarBooleanTest ?
+                LABEL1 :
+                LABEL1 + LABEL_SEPARATOR + this.value1ToString()
         );
     }
 
@@ -220,7 +224,9 @@ public abstract class ToStringBuilderAppenderTestCase2<A extends ToStringBuilder
 
         this.buildAndCheck(
             b,
-            LABEL1 + LABEL_SEPARATOR + this.value1ToString() + SEPARATOR + this.value2ToString()
+            this instanceof ToStringBuilderAppenderScalarBooleanTest ?
+                LABEL1 + SEPARATOR + this.value2ToString() :
+                LABEL1 + LABEL_SEPARATOR + this.value1ToString() + SEPARATOR + this.value2ToString()
         );
     }
 
