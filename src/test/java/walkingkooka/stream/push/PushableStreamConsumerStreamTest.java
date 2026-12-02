@@ -84,7 +84,7 @@ public final class PushableStreamConsumerStreamTest implements StreamTesting<Pus
         final PushableStreamConsumerStream<String> stream = PushableStreamConsumerStream.with(starter);
         final Stream<String> stream2 = stream.limit(Long.MAX_VALUE);
 
-        assertSame(stream, stream);
+        assertSame(stream, stream2);
 
         this.checkPushableStreamStream(stream2,
             starter,
