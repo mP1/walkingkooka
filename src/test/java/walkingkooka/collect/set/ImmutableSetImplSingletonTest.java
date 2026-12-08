@@ -118,6 +118,15 @@ public final class ImmutableSetImplSingletonTest extends ImmutableSetImplTestCas
         return ImmutableSetImplSingleton.singleton(ELEMENT);
     }
 
+    // hashCodeAndEquals................................................................................................
+
+    @Test
+    public void testEqualsEquivalentSet() {
+        this.checkEquals(
+            Sets.of(ELEMENT)
+        );
+    }
+
     // ClassTesting.....................................................................................................
 
     @Override
