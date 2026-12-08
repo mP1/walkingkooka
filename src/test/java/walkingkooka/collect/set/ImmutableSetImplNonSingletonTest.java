@@ -139,6 +139,15 @@ public final class ImmutableSetImplNonSingletonTest extends ImmutableSetImplTest
         };
     }
 
+    // hashCodeAndEquals................................................................................................
+
+    @Test
+    public void testEqualsEquivalentSet() {
+        this.checkEquals(
+            Sets.of(this.elements())
+        );
+    }
+
     // ClassTesting.....................................................................................................
 
     @Override
