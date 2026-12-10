@@ -37,14 +37,19 @@ public abstract class ImmutableMapEntrySetTestCase2<S extends ImmutableMapEntryS
     @Test
     public final void testIterate() {
         //noinspection unchecked
-        this.iterateAndCheck(this.createSet().iterator(),
+        this.iterateAndCheck(
+            this.createSet().iterator(),
             Maps.entry(KEY1, VALUE1),
-            Maps.entry(KEY2, VALUE2));
+            Maps.entry(KEY2, VALUE2)
+        );
     }
 
     @Test
     public final void testIsEmptyNot() {
-        this.isEmptyAndCheck(this.createSet(), false);
+        this.isEmptyAndCheck(
+            this.createSet(),
+            false
+        );
     }
 
     @Test
@@ -53,12 +58,21 @@ public abstract class ImmutableMapEntrySetTestCase2<S extends ImmutableMapEntryS
         map.put(KEY1, VALUE1);
         map.put(KEY2, VALUE2);
 
-        this.toStringAndCheck(this.createSet(), map.entrySet().toString());
+        this.toStringAndCheck(
+            this.createSet(),
+            map.entrySet()
+                .toString()
+        );
     }
 
     @Override
     public final S createSet() {
-        return this.createSet(KEY1, VALUE1, KEY2, VALUE2);
+        return this.createSet(
+            KEY1,
+            VALUE1,
+            KEY2,
+            VALUE2
+        );
     }
 
     abstract S createSet(final String key0,
