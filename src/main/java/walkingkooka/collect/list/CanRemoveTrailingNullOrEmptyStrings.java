@@ -19,6 +19,9 @@ package walkingkooka.collect.list;
 
 import walkingkooka.text.CharSequences;
 
+/**
+ * An {@link ImmutableList} that removes all null/empty {@link String} elements after the last non null {@link String} element.
+ */
 public interface CanRemoveTrailingNullOrEmptyStrings extends ImmutableList<String> {
 
     /**
