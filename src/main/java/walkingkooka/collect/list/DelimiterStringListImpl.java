@@ -217,7 +217,7 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
     // HasMultiLineText.................................................................................................
 
     /**
-     * Returns this value as text with the given {@link HasMultiLineText}.
+     * Returns this value as text with the given {@link TextContext}.
      */
     @Override
     public final MultiLineText multiLineText(final TextContext context) {
