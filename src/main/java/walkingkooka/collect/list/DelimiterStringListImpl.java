@@ -97,8 +97,8 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
     }
 
     @Override
-    public T swap(final int left,
-                  final int right) {
+    public final T swap(final int left,
+                        final int right) {
         T swapped = (T) this;
 
         if (left != right) {
