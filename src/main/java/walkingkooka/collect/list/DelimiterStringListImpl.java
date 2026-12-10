@@ -140,6 +140,8 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
                     ((TsvStringList) strings)
                 );
             } else {
+                Objects.requireNonNull(strings, "strings");
+
                 final List<DelimiterStringListImplElement> previous = this.strings;
                 final List<DelimiterStringListImplElement> next = Lists.array();
                 int i = 0;
