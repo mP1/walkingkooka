@@ -49,6 +49,7 @@ public interface StringLikeList extends List<String> {
 
     /**
      * Getter that returns null if the index is after the end of this list. Negative indices are passed to {@link #get(int)}.
+     * This never throws {@link IndexOutOfBoundsException}.
      */
     default Character getCharacterOrNull(final int index) {
         return index < this.size() ?
@@ -58,6 +59,7 @@ public interface StringLikeList extends List<String> {
 
     /**
      * Getter that returns null if the index is after the end of this list. Negative indices are passed to {@link #get(int)}.
+     * This never throws {@link IndexOutOfBoundsException}.
      */
     default String getStringOrNull(final int index) {
         return index < this.size() ?
