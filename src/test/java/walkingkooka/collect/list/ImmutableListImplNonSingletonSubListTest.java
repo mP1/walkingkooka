@@ -207,7 +207,7 @@ public final class ImmutableListImplNonSingletonSubListTest extends ImmutableLis
     @Test
     public void testSubList() {
         this.subListAndCheck(
-            new ImmutableListImplNonSingleton(
+            new ImmutableListImplNonSingleton<>(
                 ELEMENTS.clone()
             ),
             0,
@@ -221,7 +221,7 @@ public final class ImmutableListImplNonSingletonSubListTest extends ImmutableLis
     @Test
     public void testSubList2() {
         this.subListAndCheck(
-            new ImmutableListImplNonSingleton(
+            new ImmutableListImplNonSingleton<>(
                 ELEMENTS.clone()
             ),
             1,
@@ -296,7 +296,7 @@ public final class ImmutableListImplNonSingletonSubListTest extends ImmutableLis
 
     @Override
     public ImmutableListImplNonSingletonSubList<String> createList() {
-        return new ImmutableListImplNonSingletonSubList(
+        return new ImmutableListImplNonSingletonSubList<>(
             this.elements(),
             0,
             2
