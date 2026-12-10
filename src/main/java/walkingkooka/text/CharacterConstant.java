@@ -259,7 +259,7 @@ final public class CharacterConstant implements CharSequence {
 
     public IntFunction<CharSequence> constantSeparator() {
         if(null == this.constantSeparator) {
-            this.constantSeparator = new IntFunction<CharSequence>() {
+            this.constantSeparator = new IntFunction<>() {
 
                 @Override
                 public CharSequence apply(final int value) {

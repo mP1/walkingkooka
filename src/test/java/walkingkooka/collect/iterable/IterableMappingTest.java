@@ -86,7 +86,7 @@ public final class IterableMappingTest implements IterableTesting2<IterableMappi
             Iterables.iterator(
                 Iterators.array("11", "22", "33")
             ),
-            new Function<String, Integer>() {
+            new Function<>() {
                 @Override
                 public Integer apply(final String string) {
                     return Integer.parseInt(string);

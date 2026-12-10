@@ -37,7 +37,7 @@ import java.util.function.Function;
 public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImpl<T>>
     implements HasFileExtension {
 
-    public final static DelimiterSeparatedValuesKind<CsvStringList> COMMA = new DelimiterSeparatedValuesKind<CsvStringList>(
+    public final static DelimiterSeparatedValuesKind<CsvStringList> COMMA = new DelimiterSeparatedValuesKind<>(
         ',',
         CsvStringList.EMPTY::setElements,
         (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
@@ -47,7 +47,7 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
         FileExtension.CSV
     );
 
-    public final static DelimiterSeparatedValuesKind<TsvStringList> TAB = new DelimiterSeparatedValuesKind<TsvStringList>(
+    public final static DelimiterSeparatedValuesKind<TsvStringList> TAB = new DelimiterSeparatedValuesKind<>(
         '\t',
         TsvStringList.EMPTY::setElements,
         (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
