@@ -22,6 +22,7 @@ import walkingkooka.text.CharSequences;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.IntFunction;
 
 /**
  * A {@link List} containing only {@link String} elements which may or may not be null.<br>
@@ -52,9 +53,10 @@ public interface StringLikeList extends List<String> {
      * This never throws {@link IndexOutOfBoundsException}.
      */
     default Character getCharacterOrNull(final int index) {
-        return index < this.size() ?
-            this.getCharacter(index) :
-            null;
+        return this.getOrNull(
+            index,
+            this::getCharacter
+        );
     }
 
     /**
@@ -62,8 +64,16 @@ public interface StringLikeList extends List<String> {
      * This never throws {@link IndexOutOfBoundsException}.
      */
     default String getStringOrNull(final int index) {
+        return this.getOrNull(
+            index,
+            this::get
+        );
+    }
+
+    private <T> T getOrNull(final int index,
+                            final IntFunction<T> getter) {
         return index < this.size() ?
-            this.get(index) :
+            getter.apply(index) :
             null;
     }
 }
