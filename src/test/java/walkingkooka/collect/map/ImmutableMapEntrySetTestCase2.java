@@ -56,7 +56,7 @@ public abstract class ImmutableMapEntrySetTestCase2<S extends ImmutableMapEntryS
         this.toStringAndCheck(this.createSet(), map.entrySet().toString());
     }
 
-    @Test
+    @Override
     public final S createSet() {
         return this.createSet(KEY1, VALUE1, KEY2, VALUE2);
     }
