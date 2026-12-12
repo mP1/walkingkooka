@@ -84,7 +84,7 @@ public interface ListTesting extends CollectionTesting {
             list.remove(
                 element
             ),
-            "remove " + CharSequences.quoteIfChars(element)
+            () -> "remove " + CharSequences.quoteIfChars(element)
         );
     }
 
@@ -98,7 +98,7 @@ public interface ListTesting extends CollectionTesting {
                 index,
                 element
             ),
-            "set " + index + " with " + element
+            () -> "set " + index + " with " + element
         );
     }
 
