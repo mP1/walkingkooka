@@ -40,7 +40,6 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
     DelimiterStringList,
     ImmutableListDefaults<T, String>,
     HasCsvStringListTsvStringList,
-    HasDelimiterSeparatedValuesKind,
     HasMultiLineText,
     HasTextWithSeparator,
     SupportsLineBreakDelimiter<T> {

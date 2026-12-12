@@ -20,5 +20,6 @@ package walkingkooka.collect.list;
 import walkingkooka.text.HasTextWithSeparatorTesting;
 
 public interface DelimiterStringListTesting extends StringLikeListTesting,
+    HasDelimiterSeparatedValuesKindTesting,
     HasTextWithSeparatorTesting {
 }

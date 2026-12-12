@@ -39,7 +39,6 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
     CanRemoveTrailingNullOrEmptyStringsTesting,
     HasCsvStringListTesting,
     HasCsvStringListTsvStringListTesting2<T>,
-    HasDelimiterSeparatedValuesKindTesting,
     HasLineBreakDelimiterTesting2<T>,
     HasMultiLineTextTesting,
     HasTsvStringListTesting,

@@ -25,5 +25,6 @@ import walkingkooka.text.HasTextWithSeparator;
 public interface DelimiterStringList extends StringLikeList,
     ImmutableList<String>,
     CanRemoveTrailingNullOrEmptyStrings,
+    HasDelimiterSeparatedValuesKind,
     HasTextWithSeparator {
 }
