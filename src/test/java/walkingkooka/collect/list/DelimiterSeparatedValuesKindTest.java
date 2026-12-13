@@ -31,6 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class DelimiterSeparatedValuesKindTest implements PublicClassTesting<DelimiterSeparatedValuesKind<?>>,
     ThrowableTesting,
+    HasDelimiterSeparatedValuesKindTesting,
     HasFileExtensionTesting {
 
     // character........................................................................................................
@@ -351,6 +352,24 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
             kind,
             kind.escape(string),
             string
+        );
+    }
+
+    // HasDelimiterSeparatedValuesKind..................................................................................
+
+    @Test
+    public void testDelimiterSeparatedValuesKindWhenComma() {
+        this.delimiterSeparatedValuesKindAndCheck(
+            DelimiterSeparatedValuesKind.COMMA,
+            DelimiterSeparatedValuesKind.COMMA
+        );
+    }
+
+    @Test
+    public void testDelimiterSeparatedValuesKindWhenTab() {
+        this.delimiterSeparatedValuesKindAndCheck(
+            DelimiterSeparatedValuesKind.TAB,
+            DelimiterSeparatedValuesKind.TAB
         );
     }
 

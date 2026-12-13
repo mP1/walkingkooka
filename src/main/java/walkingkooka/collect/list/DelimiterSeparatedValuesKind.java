@@ -35,7 +35,8 @@ import java.util.function.Function;
  * Possible new entries include SEMI-COLON and PIPE.
  */
 public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImpl<T>>
-    implements HasFileExtension {
+    implements HasDelimiterSeparatedValuesKind,
+    HasFileExtension {
 
     public final static DelimiterSeparatedValuesKind<CsvStringList> COMMA = new DelimiterSeparatedValuesKind<>(
         ',',
@@ -378,6 +379,13 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
 
     private final static String DOUBLE_QUOTE_STRING = "\"";
     private final static String DOUBLE_DOUBLE_QUOTE_STRING = "\"\"";
+
+    // HasDelimiterSeparatedValuesKind..................................................................................
+
+    @Override
+    public DelimiterSeparatedValuesKind<?> delimiterSeparatedValuesKind() {
+        return this;
+    }
 
     // HasFileExtension.................................................................................................
 
