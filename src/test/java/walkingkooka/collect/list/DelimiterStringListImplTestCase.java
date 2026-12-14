@@ -40,6 +40,8 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
     HasCsvStringListTesting,
     HasLineBreakDelimiterTesting2<T>,
     HasMultiLineTextTesting,
+    HasPipeStringListTesting,
+    HasSemiColonStringListTesting,
     HasTsvStringListTesting,
     SupportsLineBreakDelimiterTesting2<T>,
     ThrowableTesting {
