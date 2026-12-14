@@ -400,6 +400,14 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
     }
 
     @Test
+    public void testFileExtensionWhenPipe() {
+        this.fileExtensionAndCheck(
+            DelimiterSeparatedValuesKind.PIPE,
+            FileExtension.PIPE
+        );
+    }
+
+    @Test
     public void testFileExtensionWhenTsv() {
         this.fileExtensionAndCheck(
             DelimiterSeparatedValuesKind.TAB,
