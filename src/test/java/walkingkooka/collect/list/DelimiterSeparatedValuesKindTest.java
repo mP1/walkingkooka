@@ -408,6 +408,14 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
     }
 
     @Test
+    public void testFileExtensionWhenSemiColon() {
+        this.fileExtensionAndCheck(
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            FileExtension.SEMI_COLON
+        );
+    }
+
+    @Test
     public void testFileExtensionWhenTsv() {
         this.fileExtensionAndCheck(
             DelimiterSeparatedValuesKind.TAB,
