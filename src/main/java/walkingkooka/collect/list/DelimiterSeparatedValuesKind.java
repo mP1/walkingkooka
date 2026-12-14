@@ -48,6 +48,16 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
         FileExtension.CSV
     );
 
+    public final static DelimiterSeparatedValuesKind<PipeStringList> PIPE = new DelimiterSeparatedValuesKind<>(
+        '|',
+        PipeStringList.EMPTY::setElements,
+        (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
+            PipeStringList.EMPTY :
+            new PipeStringList(elements),
+        PipeStringList.EMPTY,
+        FileExtension.PIPE
+    );
+
     public final static DelimiterSeparatedValuesKind<TsvStringList> TAB = new DelimiterSeparatedValuesKind<>(
         '\t',
         TsvStringList.EMPTY::setElements,

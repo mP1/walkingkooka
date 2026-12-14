@@ -87,6 +87,11 @@ public final class TsvStringList extends DelimiterStringListImpl<TsvStringList> 
     }
 
     @Override
+    TsvStringList setPipeStringList(final PipeStringList pipeStringList) {
+        return this.replaceStrings(pipeStringList.strings);
+    }
+
+    @Override
     TsvStringList setTsvStringList(final TsvStringList tsvStringList) {
         return tsvStringList;
     }
