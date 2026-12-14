@@ -134,33 +134,39 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
         if (strings instanceof CsvStringList) {
             list = this.setCsvStringList((CsvStringList) strings);
         } else {
-            if (strings instanceof TsvStringList) {
-                list = this.setTsvStringList(
-                    ((TsvStringList) strings)
+            if (strings instanceof PipeStringList) {
+                list = this.setPipeStringList(
+                    ((PipeStringList) strings)
                 );
             } else {
-                Objects.requireNonNull(strings, "strings");
-
-                final List<DelimiterStringListImplElement> previous = this.strings;
-                final List<DelimiterStringListImplElement> next = Lists.array();
-                int i = 0;
-
-                for (final String string : strings) {
-                    Objects.requireNonNull(strings, "includes null string");
-
-                    next.add(
-                        i < previous.size() ?
-                            previous.get(i)
-                                .setString(string) :
-                            DelimiterStringListImplElement.string(string)
+                if (strings instanceof TsvStringList) {
+                    list = this.setTsvStringList(
+                        ((TsvStringList) strings)
                     );
+                } else {
+                    Objects.requireNonNull(strings, "strings");
 
-                    i++;
+                    final List<DelimiterStringListImplElement> previous = this.strings;
+                    final List<DelimiterStringListImplElement> next = Lists.array();
+                    int i = 0;
+
+                    for (final String string : strings) {
+                        Objects.requireNonNull(strings, "includes null string");
+
+                        next.add(
+                            i < previous.size() ?
+                                previous.get(i)
+                                    .setString(string) :
+                                DelimiterStringListImplElement.string(string)
+                        );
+
+                        i++;
+                    }
+
+                    list = previous.equals(next) ?
+                        (T) this :
+                        this.setStrings(next);
                 }
-
-                list = previous.equals(next) ?
-                    (T) this :
-                    this.setStrings(next);
             }
         }
 
@@ -183,6 +189,8 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
     }
 
     abstract T setCsvStringList(final CsvStringList csvStringList);
+
+    abstract T setPipeStringList(final PipeStringList pipeStringList);
 
     abstract T setTsvStringList(final TsvStringList tsvStringList);
 

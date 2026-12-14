@@ -99,6 +99,11 @@ public final class FileExtension implements
 
     public final static FileExtension JSON = registerConstant("json");
 
+    /**
+     * File extension for PIPE delimitered. This needs to be different from *.txt or *.csv
+     */
+    public final static FileExtension PIPE = registerConstant("psv");
+
     public final static FileExtension PROPERTIES = registerConstant("properties");
 
     public final static FileExtension TAB = registerConstant("tab");
