@@ -20,8 +20,8 @@ package walkingkooka.collect.list;
 import org.junit.jupiter.api.Test;
 import walkingkooka.reflect.PublicClassTesting;
 
-public final class HasCsvStringListTsvStringListTestingTest implements HasCsvStringListTsvStringListTesting,
-    PublicClassTesting<HasCsvStringListTsvStringListTesting> {
+public final class HasCsvStringListPipeStringListSemiColonStringListTsvStringListTestingTest implements HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting,
+    PublicClassTesting<HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting> {
 
     @Test
     public void testCsvStringListAndCheck() {
@@ -44,7 +44,7 @@ public final class HasCsvStringListTsvStringListTestingTest implements HasCsvStr
     }
 
     @Override
-    public Class<HasCsvStringListTsvStringListTesting> type() {
-        return HasCsvStringListTsvStringListTesting.class;
+    public Class<HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting> type() {
+        return HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting.class;
     }
 }

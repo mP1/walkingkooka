@@ -19,7 +19,7 @@ package walkingkooka.collect.list;
 
 import org.junit.jupiter.api.Test;
 
-public interface HasCsvStringListTsvStringListTesting2<T extends HasCsvStringListTsvStringList> extends HasCsvStringListTsvStringListTesting {
+public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<T extends HasCsvStringListPipeStringListSemiColonStringListTsvStringList> extends HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting {
 
     @Test
     default void testCsvStringListAndTsvStringListRoundtrip() {
@@ -29,6 +29,28 @@ public interface HasCsvStringListTsvStringListTesting2<T extends HasCsvStringLis
             has,
             has.tsvStringList()
                 .csvStringList()
+        );
+    }
+
+    @Test
+    default void testPipeStringListAndTsvStringListRoundtrip() {
+        final T has = this.createHasCsvStringListTsvStringList();
+
+        this.pipeStringListAndCheck(
+            has,
+            has.csvStringList()
+                .pipeStringList()
+        );
+    }
+
+    @Test
+    default void testSemiColonStringListAndTsvStringListRoundtrip() {
+        final T has = this.createHasCsvStringListTsvStringList();
+
+        this.semiColonStringListAndCheck(
+            has,
+            has.csvStringList()
+                .semiColonStringList()
         );
     }
 

@@ -17,7 +17,9 @@
 
 package walkingkooka.collect.list;
 
-public interface HasCsvStringListTsvStringListTesting extends HasCsvStringListTesting,
+public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting extends HasCsvStringListTesting,
+    HasPipeStringListTesting,
+    HasSemiColonStringListTesting,
     HasTsvStringListTesting,
     ListTesting {
 }

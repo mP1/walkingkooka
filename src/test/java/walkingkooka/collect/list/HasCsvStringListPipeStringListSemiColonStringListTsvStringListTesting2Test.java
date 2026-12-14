@@ -20,10 +20,10 @@ package walkingkooka.collect.list;
 import walkingkooka.Cast;
 import walkingkooka.reflect.PublicClassTesting;
 
-public final class HasCsvStringListTsvStringListTesting2Test implements PublicClassTesting<HasCsvStringListTsvStringListTesting2<?>> {
+public final class HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2Test implements PublicClassTesting<HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<?>> {
 
     @Override
-    public Class<HasCsvStringListTsvStringListTesting2<?>> type() {
-        return Cast.to(HasCsvStringListTsvStringListTesting2.class);
+    public Class<HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<?>> type() {
+        return Cast.to(HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2.class);
     }
 }
