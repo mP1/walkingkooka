@@ -19,8 +19,10 @@
 package walkingkooka.collect.list;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.reflect.PublicClassTesting;
 
-public final class HasTsvStringListTestingTest implements HasTsvStringListTesting {
+public final class HasTsvStringListTestingTest implements HasTsvStringListTesting,
+    PublicClassTesting<HasTsvStringListTesting> {
 
     @Test
     public void testTsvStringList() {
@@ -30,5 +32,12 @@ public final class HasTsvStringListTestingTest implements HasTsvStringListTestin
             TsvStringList.parse(text),
             text
         );
+    }
+
+    // class............................................................................................................
+
+    @Override
+    public Class<HasTsvStringListTesting> type() {
+        return HasTsvStringListTesting.class;
     }
 }
