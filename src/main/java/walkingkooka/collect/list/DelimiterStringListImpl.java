@@ -40,6 +40,7 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
     DelimiterStringList,
     ImmutableListDefaults<T, String>,
     HasCsvStringListTsvStringList,
+    HasPipeStringList,
     HasMultiLineText,
     HasTextWithSeparator,
     SupportsLineBreakDelimiter<T> {
@@ -227,6 +228,13 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
     @Override
     public final CsvStringList csvStringList() {
         return CsvStringList.EMPTY.setElements(this);
+    }
+
+    // HasPipeStringList................................................................................................
+
+    @Override
+    public final PipeStringList pipeStringList() {
+        return PipeStringList.EMPTY.setElements(this);
     }
 
     // HasMultiLineText.................................................................................................
