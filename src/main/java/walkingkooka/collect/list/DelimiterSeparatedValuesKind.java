@@ -58,6 +58,16 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
         FileExtension.PIPE
     );
 
+    public final static DelimiterSeparatedValuesKind<SemiColonStringList> SEMI_COLON = new DelimiterSeparatedValuesKind<>(
+        ';',
+        SemiColonStringList.EMPTY::setElements,
+        (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
+            SemiColonStringList.EMPTY :
+            new SemiColonStringList(elements),
+        SemiColonStringList.EMPTY,
+        FileExtension.SEMI_COLON
+    );
+    
     public final static DelimiterSeparatedValuesKind<TsvStringList> TAB = new DelimiterSeparatedValuesKind<>(
         '\t',
         TsvStringList.EMPTY::setElements,
