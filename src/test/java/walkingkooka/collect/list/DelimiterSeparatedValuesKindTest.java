@@ -45,6 +45,14 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
     }
 
     @Test
+    public void testCharacterWithPipe() {
+        this.characterAndCheck(
+            DelimiterSeparatedValuesKind.PIPE,
+            '|'
+        );
+    }
+
+    @Test
     public void testCharacterWithTab() {
         this.characterAndCheck(
             DelimiterSeparatedValuesKind.TAB,
