@@ -53,6 +53,14 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
     }
 
     @Test
+    public void testCharacterWithSemiColon() {
+        this.characterAndCheck(
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            ';'
+        );
+    }
+
+    @Test
     public void testCharacterWithTab() {
         this.characterAndCheck(
             DelimiterSeparatedValuesKind.TAB,
