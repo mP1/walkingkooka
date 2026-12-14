@@ -23,7 +23,7 @@ public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringListT
 
     @Test
     default void testCsvStringListAndTsvStringListRoundtrip() {
-        final T has = this.createHasCsvStringListTsvStringList();
+        final T has = this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList();
 
         this.csvStringListAndCheck(
             has,
@@ -34,7 +34,7 @@ public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringListT
 
     @Test
     default void testPipeStringListAndTsvStringListRoundtrip() {
-        final T has = this.createHasCsvStringListTsvStringList();
+        final T has = this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList();
 
         this.pipeStringListAndCheck(
             has,
@@ -45,7 +45,7 @@ public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringListT
 
     @Test
     default void testSemiColonStringListAndTsvStringListRoundtrip() {
-        final T has = this.createHasCsvStringListTsvStringList();
+        final T has = this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList();
 
         this.semiColonStringListAndCheck(
             has,
@@ -56,7 +56,7 @@ public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringListT
 
     @Test
     default void testTsvStringListAndCsvStringListRoundtrip() {
-        final T has = this.createHasCsvStringListTsvStringList();
+        final T has = this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList();
 
         this.tsvStringListAndCheck(
             has,
@@ -65,5 +65,5 @@ public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringListT
         );
     }
 
-    T createHasCsvStringListTsvStringList();
+    T createHasCsvStringListPipeStringListSemiColonStringListTsvStringList();
 }
