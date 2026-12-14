@@ -92,6 +92,11 @@ public final class PipeStringList extends DelimiterStringListImpl<PipeStringList
     }
 
     @Override
+    PipeStringList setSemiColonStringList(final SemiColonStringList semiColonStringList) {
+        return this.replaceStrings(semiColonStringList.strings);
+    }
+
+    @Override
     PipeStringList setTsvStringList(final TsvStringList tsvStringList) {
         return this.replaceStrings(tsvStringList.strings);
     }

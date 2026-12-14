@@ -106,6 +106,11 @@ public final class FileExtension implements
 
     public final static FileExtension PROPERTIES = registerConstant("properties");
 
+    /**
+     * File extension for SEMI-COLON delimitered. This needs to be different from *.txt or *.csv
+     */
+    public final static FileExtension SEMI_COLON = registerConstant("ssv");
+
     public final static FileExtension TAB = registerConstant("tab");
 
     public final static FileExtension TSV = registerConstant("tsv");

@@ -92,6 +92,11 @@ public final class CsvStringList extends DelimiterStringListImpl<CsvStringList> 
     }
 
     @Override
+    CsvStringList setSemiColonStringList(final SemiColonStringList semiColonStringList) {
+        return this.replaceStrings(semiColonStringList.strings);
+    }
+
+    @Override
     CsvStringList setTsvStringList(final TsvStringList tsvStringList) {
         return this.replaceStrings(tsvStringList.strings);
     }
