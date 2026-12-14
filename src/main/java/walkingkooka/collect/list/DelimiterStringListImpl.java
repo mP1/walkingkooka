@@ -39,9 +39,10 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
     implements CanRemoveTrailingNullOrEmptyStrings,
     DelimiterStringList,
     ImmutableListDefaults<T, String>,
-    HasCsvStringListTsvStringList,
+    HasCsvStringList,
     HasPipeStringList,
     HasSemiColonStringList,
+    HasTsvStringList,
     HasMultiLineText,
     HasTextWithSeparator,
     SupportsLineBreakDelimiter<T> {

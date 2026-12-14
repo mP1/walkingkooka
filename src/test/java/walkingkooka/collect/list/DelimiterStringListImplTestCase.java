@@ -38,7 +38,6 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
     ParseStringTesting<T>,
     CanRemoveTrailingNullOrEmptyStringsTesting,
     HasCsvStringListTesting,
-    HasCsvStringListTsvStringListTesting2<T>,
     HasLineBreakDelimiterTesting2<T>,
     HasMultiLineTextTesting,
     HasTsvStringListTesting,
@@ -866,11 +865,6 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
 
     @Override
     public final T createSupportsLineBreakDelimiter() {
-        return this.createList();
-    }
-
-    @Override
-    public final T createHasCsvStringListTsvStringList() {
         return this.createList();
     }
 
