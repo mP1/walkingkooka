@@ -18,12 +18,25 @@
 package walkingkooka.collect.list;
 
 /**
- * Uses {@link HasCsvStringList} to create the {@link TsvStringList}. This provides a default {@link #csvStringList()}
- * which assumes the {@link String} do not need to be converted or re-encoded because it does not have CSVs within.
+ * Uses {@link HasCsvStringList} to create a {@link PipeStringList} or {@link SemiColonStringList} or {@link TsvStringList}.
  */
-public interface HasCsvStringListTsvStringList extends HasCsvStringList,
+public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringList extends HasCsvStringList,
+    HasPipeStringList,
+    HasSemiColonStringList,
     HasTsvStringList {
 
+    @Override
+    default PipeStringList pipeStringList() {
+        return this.csvStringList()
+            .pipeStringList();
+    }
+    
+    @Override
+    default SemiColonStringList semiColonStringList() {
+        return this.csvStringList()
+            .semiColonStringList();
+    }
+    
     @Override
     default TsvStringList tsvStringList() {
         return this.csvStringList()
