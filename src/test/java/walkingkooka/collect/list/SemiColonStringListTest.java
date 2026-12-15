@@ -48,6 +48,14 @@ public final class SemiColonStringListTest extends DelimiterStringListImplTestCa
         );
     }
 
+    @Test
+    public void testMediaTypeStringConstant() {
+        this.checkEquals(
+            "text/ssv",
+            SemiColonStringList.MEDIA_TYPE
+        );
+    }
+
     // HasDelimiterSeparatedValuesKind..................................................................................
 
     @Test
