@@ -48,6 +48,14 @@ public final class CsvStringListTest extends DelimiterStringListImplTestCase<Csv
         );
     }
 
+    @Test
+    public void testMediaTypeStringConstant() {
+        this.checkEquals(
+            "text/csv",
+            CsvStringList.MEDIA_TYPE
+        );
+    }
+
     // HasDelimiterSeparatedValuesKind..................................................................................
 
     @Test

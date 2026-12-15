@@ -39,6 +39,11 @@ import java.util.stream.Collectors;
 public final class CsvStringList extends DelimiterStringListImpl<CsvStringList> {
 
     /**
+     * String constant because MediaType is not visible
+     */
+    public final static String MEDIA_TYPE = "text/csv";
+
+    /**
      * An empty {@link CsvStringList}
      */
     public final static CsvStringList EMPTY = new CsvStringList(
