@@ -48,6 +48,14 @@ public final class PipeStringListTest extends DelimiterStringListImplTestCase<Pi
         );
     }
 
+    @Test
+    public void testMediaTypeStringConstant() {
+        this.checkEquals(
+            "text/psv",
+            PipeStringList.MEDIA_TYPE
+        );
+    }
+
     // HasDelimiterSeparatedValuesKind..................................................................................
 
     @Test
