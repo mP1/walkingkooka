@@ -39,6 +39,14 @@ import java.util.stream.Collectors;
 public final class TsvStringList extends DelimiterStringListImpl<TsvStringList> {
 
     /**
+     * String constant because MediaType is not visible
+     * <pre>
+     * https://www.iana.org/assignments/media-types#text
+     * </pre>
+     */
+    public final static String MEDIA_TYPE = "text/tsv";
+
+    /**
      * An empty {@link TsvStringList}
      */
     public final static TsvStringList EMPTY = new TsvStringList(
