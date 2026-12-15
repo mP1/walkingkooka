@@ -39,6 +39,14 @@ import java.util.stream.Collectors;
 public final class SemiColonStringList extends DelimiterStringListImpl<SemiColonStringList> {
 
     /**
+     * String constant because MediaType is not visible
+     * <pre>
+     * https://www.iana.org/assignments/media-types#text
+     * </pre>
+     */
+    public final static String MEDIA_TYPE = "text/ssv";
+
+    /**
      * An empty {@link SemiColonStringList}
      */
     public final static SemiColonStringList EMPTY = new SemiColonStringList(
