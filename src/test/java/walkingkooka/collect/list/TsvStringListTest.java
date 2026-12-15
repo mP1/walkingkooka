@@ -46,6 +46,14 @@ public final class TsvStringListTest extends DelimiterStringListImplTestCase<Tsv
         );
     }
 
+    @Test
+    public void testMediaTypeStringConstant() {
+        this.checkEquals(
+            "text/tsv",
+            TsvStringList.MEDIA_TYPE
+        );
+    }
+
     // HasDelimiterSeparatedValuesKind..................................................................................
 
     @Test
