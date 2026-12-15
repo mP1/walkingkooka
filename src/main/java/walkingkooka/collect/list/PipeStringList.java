@@ -39,6 +39,14 @@ import java.util.stream.Collectors;
 public final class PipeStringList extends DelimiterStringListImpl<PipeStringList> {
 
     /**
+     * String constant because MediaType is not visible
+     * <pre>
+     * https://www.iana.org/assignments/media-types#text
+     * </pre>
+     */
+    public final static String MEDIA_TYPE = "text/psv";
+
+    /**
      * An empty {@link PipeStringList}
      */
     public final static PipeStringList EMPTY = new PipeStringList(
