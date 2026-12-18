@@ -17,5 +17,5 @@
 
 package walkingkooka.collect.list;
 
-public interface DelimiterStringListBuilderTesting extends HasDelimiterSeparatedValuesKind {
+public interface DelimiterStringListBuilderTesting extends HasDelimiterSeparatedValuesKindTesting {
 }
