@@ -870,6 +870,62 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
         return this.createList();
     }
 
+    // CanRemoveTrailingNullOrEmptyStrings..............................................................................
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenEmpty() {
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            this.empty()
+        );
+    }
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenNone() {
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            this.empty()
+                .concat("AAA")
+                .concat("BBB")
+        );
+    }
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenSome() {
+        final T list = this.empty()
+            .concat("AAA")
+            .concat("BBB");
+
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            list.concat(""),
+            list
+        );
+    }
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenSome2() {
+        final T list = this.empty()
+            .concat("AAA")
+            .concat("BBB");
+
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            list.concat("")
+                .concat(""),
+            list
+        );
+    }
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenManyLines() {
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            this.empty()
+                .concat("1A")
+                .concat("1B")
+                .lastLineBreak()
+                .concat("2A")
+                .concat("2B")
+                .lastLineBreak()
+        );
+    }
+
     // multiLineText....................................................................................................
 
     @Test

@@ -353,31 +353,6 @@ public final class SemiColonStringListTest extends DelimiterStringListImplTestCa
         );
     }
 
-    // CanRemoveTrailingNullOrEmptyStrings..............................................................................
-
-    @Test
-    public void testCanRemoveTrailingEmptyStringsWhenNone() {
-        this.removeTrailingNullOrEmptyStringsAndCheck(
-            this.parseString("aaa;bbb;ccc")
-        );
-    }
-
-    @Test
-    public void testCanRemoveTrailingEmptyStringsWhenSome() {
-        this.removeTrailingNullOrEmptyStringsAndCheck(
-            this.parseString("aaa;bbb;ccc;"),
-            this.parseString("aaa;bbb;ccc")
-        );
-    }
-
-    @Test
-    public void testCanRemoveTrailingEmptyStringsWhenSome2() {
-        this.removeTrailingNullOrEmptyStringsAndCheck(
-            this.parseString("aaa;bbb;ccc;;;"),
-            this.parseString("aaa;bbb;ccc")
-        );
-    }
-
     // HasCsvStringList.................................................................................................
 
     @Test
