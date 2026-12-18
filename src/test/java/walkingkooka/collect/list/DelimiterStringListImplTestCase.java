@@ -27,6 +27,7 @@ import walkingkooka.text.LineEnding;
 import walkingkooka.text.SupportsLineBreakDelimiterTesting2;
 
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -48,6 +49,327 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
 
     DelimiterStringListImplTestCase() {
         super();
+    }
+
+    // line.............................................................................................................
+
+    @Test
+    public final void testLinesWhenEmpty() {
+        this.linesAndCheck(
+            this.empty(),
+            Lists.empty()
+        );
+    }
+
+    @Test
+    public final void testLinesWhenNotEmpty() {
+        this.linesAndCheck(
+            this.empty()
+                .concat("AAA"),
+            Lists.of(
+                this.empty()
+                    .concat("AAA")
+            )
+        );
+    }
+
+    @Test
+    public final void testLinesWhenNotEmpty2() {
+        this.linesAndCheck(
+            this.empty()
+                .concat("AAA")
+                .concat("BBB"),
+            Lists.of(
+                this.empty()
+                    .concat("AAA")
+                    .concat("BBB")
+            )
+        );
+    }
+
+    @Test
+    public final void testLinesWhenNotEmpty3() {
+        this.linesAndCheck(
+            this.empty()
+                .concat("AAA")
+                .concat("BBB")
+                .concat("CCC"),
+            Lists.of(
+                this.empty()
+                    .concat("AAA")
+                    .concat("BBB")
+                    .concat("CCC")
+            )
+        );
+    }
+
+    @Test
+    public final void testLinesWhenMultiLine() {
+        this.linesAndCheck(
+            this.empty()
+                .concat("AAA")
+                .lastLineBreak()
+                .concat("BBB"),
+            Lists.of(
+                this.empty()
+                    .concat("AAA")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("BBB")
+            )
+        );
+    }
+
+    @Test
+    public final void testLinesWhenMultiLineTrailingLineEnding() {
+        this.linesAndCheck(
+            this.empty()
+                .concat("AAA")
+                .lastLineBreak()
+                .concat("BBB")
+                .lastLineBreak(),
+            Lists.of(
+                this.empty()
+                    .concat("AAA")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("BBB")
+                    .lastLineBreak()
+            )
+        );
+    }
+
+    @Test
+    public final void testLinesWhenMultiLineEmptyLine() {
+        this.linesAndCheck(
+            this.empty()
+                .concat("")
+                .lastLineBreak()
+                .concat("BBB")
+                .lastLineBreak(),
+            Lists.of(
+                this.empty()
+                    .concat("")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("BBB")
+                    .lastLineBreak()
+            )
+        );
+    }
+
+    @Test
+    public final void testLinesWhenMultiLineEmptyLine2() {
+        this.linesAndCheck(
+            this.empty()
+                .concat("")
+                .lastLineBreak()
+                .concat("B1")
+                .concat("B2")
+                .lastLineBreak(),
+            Lists.of(
+                this.empty()
+                    .concat("")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("B1")
+                    .concat("B2")
+                    .lastLineBreak()
+            )
+        );
+    }
+
+    @Test
+    public final void testLinesWhenMultiLineEmptyLine3() {
+        this.linesAndCheck(
+            this.empty()
+                .concat("")
+                .lastLineBreak()
+                .concat("B1")
+                .concat("B2")
+                .lastLineBreak()
+                .concat("C1")
+                .lastLineBreak(),
+            Lists.of(
+                this.empty()
+                    .concat("")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("B1")
+                    .concat("B2")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("C1")
+                    .lastLineBreak()
+            )
+        );
+    }
+
+    @Test
+    public final void testLinesWhenMultiLineEmptyLine4() {
+        this.linesAndCheck(
+            this.empty()
+                .concat("")
+                .lastLineBreak()
+                .concat("B1")
+                .concat("B2")
+                .lastLineBreak()
+                .concat("")
+                .lastLineBreak()
+                .concat("D1")
+                .lastLineBreak(),
+            Lists.of(
+                this.empty()
+                    .concat("")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("B1")
+                    .concat("B2")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("D1")
+                    .lastLineBreak()
+            )
+        );
+    }
+
+    @Test
+    public final void testLinesWhenMultiLineEmptyLine5() {
+        this.linesAndCheck(
+            this.empty()
+                .concat("")
+                .lastLineBreak()
+                .concat("B1")
+                .concat("B2")
+                .lastLineBreak()
+                .concat("")
+                .lastLineBreak()
+                .concat("D1")
+                .lastLineBreak()
+                .concat("")
+            ,
+            Lists.of(
+                this.empty()
+                    .concat("")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("B1")
+                    .concat("B2")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("D1")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("")
+            )
+        );
+    }
+
+    @Test
+    public final void testLinesWhenMultiLineEmptyLine6() {
+        this.linesAndCheck(
+            this.empty()
+                .concat("")
+                .lastLineBreak()
+                .concat("B1")
+                .concat("B2")
+                .lastLineBreak()
+                .concat("")
+                .lastLineBreak()
+                .concat("D1")
+                .lastLineBreak()
+                .concat("")
+                .lastLineBreak()
+            ,
+            Lists.of(
+                this.empty()
+                    .concat("")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("B1")
+                    .concat("B2")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("D1")
+                    .lastLineBreak(),
+                this.empty()
+                    .concat("")
+                    .lastLineBreak()
+            )
+        );
+    }
+
+    private void linesAndCheck(final T list,
+                               final List<T> expected) {
+        this.checkEquals(
+            expected,
+            list.lines(),
+            list::toString
+        );
+    }
+
+    @Test
+    public final void testLinesReadOnly() {
+        assertThrows(
+            UnsupportedOperationException.class,
+            () -> this.createList(
+                "A1",
+                "B2",
+                "C3"
+            ).remove(0)
+        );
+    }
+
+    @Test
+    public final void testLinesIteratorReadOnly() {
+        final Iterator<?> iterator = this.createList(
+            "A1",
+            "B2",
+            "C3"
+        ).iterator();
+
+        iterator.next();
+
+        assertThrows(
+            UnsupportedOperationException.class,
+            () -> iterator.remove()
+        );
+    }
+
+    @Test
+    public final void testLinesCached() {
+        final T list = this.createList(
+            "A1",
+            "B2",
+            "C3"
+        );
+        assertSame(
+            list.lines(),
+            list.lines()
+        );
+    }
+
+    @Test
+    public final void testLinesCached2() {
+        final T list = this.createList(
+            "A1",
+            "B2",
+            "C3"
+        ).lastLineBreak();
+
+        assertSame(
+            list.lines(),
+            list.lines()
+        );
     }
 
     // makeXXXStringList................................................................................................
@@ -762,7 +1084,7 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
     // lineBreak........................................................................................................
 
     @Test
-    public final void testLineBreak() {
+    public final void testLinesBreak() {
         final T list = this.createList("a", "b");
 
         this.lineBreakAndCheck(
@@ -773,7 +1095,7 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
     }
 
     @Test
-    public final void testLineBreak2() {
+    public final void testLinesBreak2() {
         final T list = this.createList("a", "b");
 
         this.lineBreakAndCheck(
