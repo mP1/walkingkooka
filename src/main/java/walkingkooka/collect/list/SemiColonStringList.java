@@ -116,13 +116,6 @@ public final class SemiColonStringList extends DelimiterStringListImpl<SemiColon
             new SemiColonStringList(strings);
     }
 
-    // CanRemoveTrailingNullOrEmptyStrings..............................................................................
-
-    @Override
-    public SemiColonStringList removeTrailingNullOrEmptyStrings() {
-        return (SemiColonStringList) super.removeTrailingNullOrEmptyStrings();
-    }
-
     // HasTextWithSeparator.............................................................................................
 
     public final static CharacterConstant SEPARATOR = CharacterConstant.with(';');

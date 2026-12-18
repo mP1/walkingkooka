@@ -101,13 +101,6 @@ public final class StringList extends AbstractList<String>
             new StringList(strings);
     }
 
-    // CanRemoveTrailingNullOrEmptyStrings..............................................................................
-
-    @Override
-    public StringList removeTrailingNullOrEmptyStrings() {
-        return (StringList) CanRemoveTrailingNullOrEmptyStrings.super.removeTrailingNullOrEmptyStrings();
-    }
-
     // HasCsvStringList.................................................................................................
 
     /**
@@ -141,6 +134,27 @@ public final class StringList extends AbstractList<String>
                     "",
                     lineEnding
                 )
+            )
+        );
+    }
+
+    // CanRemoveTrailingNullOrEmptyStrings..............................................................................
+
+    @Override
+    public StringList removeTrailingNullOrEmptyStrings() {
+        int newSize = this.size();
+
+        while (newSize > 0) {
+            if (false == CharSequences.isNullOrEmpty(this.get(newSize - 1))) {
+                break;
+            }
+            newSize--;
+        }
+
+        return this.setElements(
+            this.subList(
+                0,
+                newSize
             )
         );
     }

@@ -880,7 +880,24 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
     }
 
     @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenEmpty2() {
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            this.empty()
+                .concat("")
+                .lastLineBreak()
+        );
+    }
+
+    @Test
     public final void testCanRemoveTrailingEmptyStringsWhenNone() {
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            this.empty()
+                .concat("AAA")
+        );
+    }
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenNone2() {
         this.removeTrailingNullOrEmptyStringsAndCheck(
             this.empty()
                 .concat("AAA")
@@ -922,6 +939,123 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
                 .lastLineBreak()
                 .concat("2A")
                 .concat("2B")
+                .lastLineBreak()
+        );
+    }
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenManyLinesSomeWithEmpty() {
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            this.empty()
+                .concat("1A")
+                .concat("")
+                .lastLineBreak()
+                .concat("2A")
+                .concat("2B")
+                .lastLineBreak(),
+            this.empty()
+                .concat("1A")
+                .lastLineBreak()
+                .concat("2A")
+                .concat("2B")
+                .lastLineBreak()
+        );
+    }
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenManyLinesSomeWithEmpty2() {
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            this.empty()
+                .concat("1A")
+                .concat("")
+                .concat("1C")
+                .lastLineBreak()
+        );
+    }
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenManyLinesSomeWithEmpty3() {
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            this.empty()
+                .concat("1A")
+                .concat("")
+                .concat("")
+                .lastLineBreak()
+                .concat("2A")
+                .concat("2B")
+                .lastLineBreak(),
+            this.empty()
+                .concat("1A")
+                .lastLineBreak()
+                .concat("2A")
+                .concat("2B")
+                .lastLineBreak()
+        );
+    }
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenManyLinesSomeWithEmpty4() {
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            this.empty()
+                .concat("1A")
+                .concat("")
+                .concat("")
+                .lastLineBreak()
+                .concat("2A")
+                .concat("2B")
+                .concat("")
+                .lastLineBreak()
+                .concat("")
+                .lastLineBreak(),
+            this.empty()
+                .concat("1A")
+                .lastLineBreak()
+                .concat("2A")
+                .concat("2B")
+                .lastLineBreak()
+                .concat("")
+                .lastLineBreak()
+        );
+    }
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenManyLinesSomeWithEmpty5() {
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            this.empty()
+                .concat("1A")
+                .concat("")
+                .concat("")
+                .lastLineBreak()
+                .concat("")
+                .lastLineBreak()
+                .concat("3A")
+                .lastLineBreak(),
+            this.empty()
+                .concat("1A")
+                .lastLineBreak()
+                .concat("")
+                .lastLineBreak()
+                .concat("3A")
+                .lastLineBreak()
+        );
+    }
+
+    @Test
+    public final void testCanRemoveTrailingEmptyStringsWhenManyLinesSomeWithEmpty6() {
+        this.removeTrailingNullOrEmptyStringsAndCheck(
+            this.empty()
+                .concat("1A")
+                .concat("1B")
+                .concat("")
+                .lastLineBreak()
+                .concat("2A")
+                .concat("")
+                .lastLineBreak(),
+            this.empty()
+                .concat("1A")
+                .concat("1B")
+                .lastLineBreak()
+                .concat("2A")
                 .lastLineBreak()
         );
     }
