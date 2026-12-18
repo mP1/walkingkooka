@@ -102,7 +102,7 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
     /**
      * SetElements that returns an instance with the given {@link String} values.
      */
-    public T setElements(final List<String> strings) {
+    T setElements(final List<String> strings) {
         return this.setElements.apply(strings);
     }
 
