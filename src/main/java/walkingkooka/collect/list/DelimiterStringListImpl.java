@@ -55,6 +55,8 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
         this.strings = strings;
     }
 
+    // ImmutableList....................................................................................................
+
     @Override
     public final String get(final int index) {
         final DelimiterStringListImplElement string = this.strings.get(index);
