@@ -40,7 +40,6 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
 
     public final static DelimiterSeparatedValuesKind<CsvStringList> COMMA = new DelimiterSeparatedValuesKind<>(
         ',',
-        CsvStringList.EMPTY::setElements,
         (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
             CsvStringList.EMPTY :
             new CsvStringList(elements),
@@ -50,7 +49,6 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
 
     public final static DelimiterSeparatedValuesKind<PipeStringList> PIPE = new DelimiterSeparatedValuesKind<>(
         '|',
-        PipeStringList.EMPTY::setElements,
         (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
             PipeStringList.EMPTY :
             new PipeStringList(elements),
@@ -60,7 +58,6 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
 
     public final static DelimiterSeparatedValuesKind<SemiColonStringList> SEMI_COLON = new DelimiterSeparatedValuesKind<>(
         ';',
-        SemiColonStringList.EMPTY::setElements,
         (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
             SemiColonStringList.EMPTY :
             new SemiColonStringList(elements),
@@ -70,7 +67,6 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
     
     public final static DelimiterSeparatedValuesKind<TsvStringList> TAB = new DelimiterSeparatedValuesKind<>(
         '\t',
-        TsvStringList.EMPTY::setElements,
         (final List<DelimiterStringListImplElement> elements) -> elements.isEmpty() ?
             TsvStringList.EMPTY :
             new TsvStringList(elements),
@@ -79,13 +75,11 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
     );
 
     private DelimiterSeparatedValuesKind(final char character,
-                                         final Function<List<String>, T> setElements,
                                          final Function<List<DelimiterStringListImplElement>, T> newInstance,
                                          final T empty,
                                          final FileExtension fileExtension) {
         super();
         this.character = character;
-        this.setElements = setElements;
         this.newInstance = newInstance;
 
         this.empty = empty;
@@ -98,15 +92,6 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
     }
 
     private final char character;
-
-    /**
-     * SetElements that returns an instance with the given {@link String} values.
-     */
-    T setElements(final List<String> strings) {
-        return this.setElements.apply(strings);
-    }
-
-    private final Function<List<String>, T> setElements;
 
     /**
      * Parses the given {@link String}, adding each encountered element to the given {@link Consumer}.

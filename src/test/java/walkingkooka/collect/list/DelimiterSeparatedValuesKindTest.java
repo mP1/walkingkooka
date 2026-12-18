@@ -25,8 +25,6 @@ import walkingkooka.io.HasFileExtensionTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class DelimiterSeparatedValuesKindTest implements PublicClassTesting<DelimiterSeparatedValuesKind<?>>,
@@ -73,41 +71,6 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
         this.checkEquals(
             expected,
             values.character()
-        );
-    }
-
-    // setElements......................................................................................................
-
-    private final static List<String> ELEMENTS = Lists.of(
-        "AA",
-        "BB",
-        "CC"
-    );
-
-    @Test
-    public void testSetElementsWithComma() {
-        this.setElementsAndCheck(
-            DelimiterSeparatedValuesKind.COMMA,
-            ELEMENTS,
-            CsvStringList.EMPTY.setElements(ELEMENTS)
-        );
-    }
-
-    @Test
-    public void testSetElementsWithTab() {
-        this.setElementsAndCheck(
-            DelimiterSeparatedValuesKind.TAB,
-            ELEMENTS,
-            TsvStringList.EMPTY.setElements(ELEMENTS)
-        );
-    }
-
-    private <T extends DelimiterStringListImpl<T>> void setElementsAndCheck(final DelimiterSeparatedValuesKind<T> values,
-                                                                            final List<String> elements,
-                                                                            final T expected) {
-        this.checkEquals(
-            expected,
-            values.setElements(elements)
         );
     }
 
