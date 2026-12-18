@@ -25,10 +25,6 @@ import walkingkooka.build.Builder;
 public interface DelimiterStringListBuilder<T extends DelimiterStringList> extends HasDelimiterSeparatedValuesKind,
     Builder<T> {
 
-    /**
-     * Adds a new {@link String} token, terminating the previous token with a separator if a {@link #newLine()},
-     * {@link #carriageReturn()} or {@link #carriageReturnNewLine()} was not added.
-     */
     void token(final String string);
 
     /**
@@ -36,12 +32,5 @@ public interface DelimiterStringListBuilder<T extends DelimiterStringList> exten
      */
     void separator();
 
-    void newLine();
-
-    void carriageReturn();
-
-    default void carriageReturnNewLine() {
-        this.carriageReturn();
-        this.newLine();
-    }
+    void endOfLine();
 }
