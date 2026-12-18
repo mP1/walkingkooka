@@ -75,12 +75,12 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
     );
 
     private DelimiterSeparatedValuesKind(final char character,
-                                         final Function<List<DelimiterStringListImplElement>, T> newInstance,
+                                         final Function<List<DelimiterStringListImplElement>, T> setElements,
                                          final T empty,
                                          final FileExtension fileExtension) {
         super();
         this.character = character;
-        this.newInstance = newInstance;
+        this.setElements = setElements;
 
         this.empty = empty;
 
@@ -302,7 +302,7 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
                 );
         }
 
-        return this.newInstance.apply(strings);
+        return this.setElements.apply(strings);
     }
 
     private final static char CR_CHAR = '\r';
@@ -312,10 +312,10 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
     private final static char DOUBLE_QUOTE_CHAR = '"';
 
     T setElements(final List<DelimiterStringListImplElement> elements) {
-        return this.newInstance.apply(elements);
+        return this.setElements.apply(elements);
     }
 
-    private final Function<List<DelimiterStringListImplElement>, T> newInstance;
+    private final Function<List<DelimiterStringListImplElement>, T> setElements;
 
     public T empty() {
         return this.empty;
