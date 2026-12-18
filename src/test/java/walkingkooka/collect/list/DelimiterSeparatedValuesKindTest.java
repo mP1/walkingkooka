@@ -35,6 +35,64 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
     HasDelimiterSeparatedValuesKindTesting,
     HasFileExtensionTesting {
 
+    // builder..........................................................................................................
+
+    @Test
+    public void testBuilderWhenComma() {
+        final DelimiterStringListBuilder<CsvStringList> builder = DelimiterSeparatedValuesKind.COMMA.builder();
+        builder.token("AAA");
+        builder.token("");
+        builder.token("BBB");
+        builder.separator();
+
+        this.checkEquals(
+            CsvStringList.parse("AAA,,BBB"),
+            builder.build()
+        );
+    }
+
+    @Test
+    public void testBuilderWhenPipe() {
+        final DelimiterStringListBuilder<PipeStringList> builder = DelimiterSeparatedValuesKind.PIPE.builder();
+        builder.token("AAA");
+        builder.token("");
+        builder.token("BBB");
+        builder.separator();
+
+        this.checkEquals(
+            PipeStringList.parse("AAA||BBB"),
+            builder.build()
+        );
+    }
+
+    @Test
+    public void testBuilderWhenSemiColon() {
+        final DelimiterStringListBuilder<SemiColonStringList> builder = DelimiterSeparatedValuesKind.SEMI_COLON.builder();
+        builder.token("AAA");
+        builder.token("");
+        builder.token("BBB");
+        builder.separator();
+
+        this.checkEquals(
+            SemiColonStringList.parse("AAA;;BBB"),
+            builder.build()
+        );
+    }
+
+    @Test
+    public void testBuilderWhenTab() {
+        final DelimiterStringListBuilder<TsvStringList> builder = DelimiterSeparatedValuesKind.TAB.builder();
+        builder.token("AAA");
+        builder.token("");
+        builder.token("BBB");
+        builder.separator();
+
+        this.checkEquals(
+            TsvStringList.parse("AAA\t\tBBB"),
+            builder.build()
+        );
+    }
+
     // character........................................................................................................
 
     @Test
