@@ -13,9 +13,8 @@ public final class StringListTest implements ListTesting2<StringList, String>,
     PublicClassTesting<StringList>,
     CanRemoveTrailingNullOrEmptyStringsTesting,
     ImmutableListTesting<StringList, String>,
-    HasCsvStringListTesting,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<StringList>,
     HasMultiLineTextTesting,
-    HasTsvStringListTesting,
     StringLikeListTesting2<StringList> {
 
     private final static String STRING1 = "AAA";
@@ -282,6 +281,87 @@ public final class StringListTest implements ListTesting2<StringList, String>,
         );
     }
 
+    @Test
+    public void testPipeStringList() {
+        this.pipeStringListAndCheck(
+            StringList.EMPTY.concat("aaa")
+                .concat("bbb")
+                .concat("111"),
+            "aaa|bbb|111"
+        );
+    }
+
+    @Test
+    public void testPipeStringListIncludesNull() {
+        this.pipeStringListAndCheck(
+            StringList.EMPTY.concat("aaa")
+                .concat(null)
+                .concat("111"),
+            "aaa||111"
+        );
+    }
+
+    @Test
+    public void testSemiColonStringList() {
+        this.semiColonStringListAndCheck(
+            StringList.EMPTY.concat("aaa")
+                .concat("bbb")
+                .concat("111"),
+            "aaa;bbb;111"
+        );
+    }
+
+    @Test
+    public void testSemiColonStringListIncludesNull() {
+        this.semiColonStringListAndCheck(
+            StringList.EMPTY.concat("aaa")
+                .concat(null)
+                .concat("111"),
+            "aaa;;111"
+        );
+    }
+
+    @Test
+    public void testTsvStringList() {
+        this.tsvStringListAndCheck(
+            StringList.EMPTY.concat("aaa")
+                .concat("bbb")
+                .concat("111"),
+            "aaa\tbbb\t111"
+        );
+    }
+
+    @Test
+    public void testTsvStringListIncludesNull() {
+        this.tsvStringListAndCheck(
+            StringList.EMPTY.concat("aaa")
+                .concat("")
+                .concat("111"),
+            "aaa\t\t111"
+        );
+    }
+
+    @Test
+    public void testTsvStringListIncludesEmptyString() {
+        this.tsvStringListAndCheck(
+            StringList.EMPTY.concat("aaa")
+                .concat("")
+                .concat("111"),
+            "aaa\t\t111"
+        );
+    }
+
+    @Override
+    public StringList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
+        return  new StringList(
+            Lists.of(
+                "string1",
+                "",
+                "string3"
+            )
+        );
+    }
+
     // HasMultiLineText.................................................................................................
 
     @Test
@@ -314,38 +394,6 @@ public final class StringListTest implements ListTesting2<StringList, String>,
             LineEnding.NL,
             "111\n\n" +
                 "222\n"
-        );
-    }
-
-    // HasTsvStringList.................................................................................................
-
-    @Test
-    public void testTsvStringList() {
-        this.tsvStringListAndCheck(
-            StringList.EMPTY.concat("aaa")
-                .concat("bbb")
-                .concat("111"),
-            "aaa\tbbb\t111"
-        );
-    }
-
-    @Test
-    public void testTsvStringListIncludesNull() {
-        this.tsvStringListAndCheck(
-            StringList.EMPTY.concat("aaa")
-                .concat("")
-                .concat("111"),
-            "aaa\t\t111"
-        );
-    }
-
-    @Test
-    public void testTsvStringListIncludesEmptyString() {
-        this.tsvStringListAndCheck(
-            StringList.EMPTY.concat("aaa")
-                .concat("")
-                .concat("111"),
-            "aaa\t\t111"
         );
     }
 
