@@ -389,6 +389,12 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringListImp
     private final static String DOUBLE_QUOTE_STRING = "\"";
     private final static String DOUBLE_DOUBLE_QUOTE_STRING = "\"\"";
 
+    // DelimiterStringListBuilder.......................................................................................
+
+    public DelimiterStringListBuilder<T> builder() {
+        return DelimiterStringListBuilderImpl.empty(this);
+    }
+
     // HasDelimiterSeparatedValuesKind..................................................................................
 
     @Override
