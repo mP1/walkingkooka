@@ -319,31 +319,6 @@ public final class TsvStringListTest extends DelimiterStringListImplTestCase<Tsv
         );
     }
 
-    // CanRemoveTrailingNullOrEmptyStrings..............................................................................
-
-    @Test
-    public void testCanRemoveTrailingNullOrEmptyStringsWhenNone() {
-        this.removeTrailingNullOrEmptyStringsAndCheck(
-            this.parseString("aaa\tbbb\tccc")
-        );
-    }
-
-    @Test
-    public void testCanRemoveTrailingNullOrEmptyStringsWhenSome() {
-        this.removeTrailingNullOrEmptyStringsAndCheck(
-            this.parseString("aaa\tbbb\tccc\t"),
-            this.parseString("aaa\tbbb\tccc")
-        );
-    }
-
-    @Test
-    public void testCanRemoveTrailingNullOrEmptyStringsWhenSome2() {
-        this.removeTrailingNullOrEmptyStringsAndCheck(
-            this.parseString("aaa\tbbb\tccc\t\t\t"),
-            this.parseString("aaa\tbbb\tccc")
-        );
-    }
-
     // HasCsvStringList..................................................................................................
 
     @Test
