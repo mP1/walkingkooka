@@ -35,9 +35,8 @@ import java.util.stream.Collectors;
 public final class StringList extends AbstractList<String>
     implements ImmutableListDefaults<StringList, String>,
     CanRemoveTrailingNullOrEmptyStrings,
-    HasCsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasMultiLineText,
-    HasTsvStringList,
     StringLikeList {
 
     /**
@@ -144,12 +143,5 @@ public final class StringList extends AbstractList<String>
                 )
             )
         );
-    }
-
-    // HasTsvStringList.................................................................................................
-
-    @Override
-    public TsvStringList tsvStringList() {
-        return TsvStringList.EMPTY.setElements(this.csvStringList()); // csvStringList replaces null with empty String
     }
 }
