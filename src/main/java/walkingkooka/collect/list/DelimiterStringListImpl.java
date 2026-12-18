@@ -401,6 +401,90 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
         );
     }
 
+    // CanRemoveTrailingNullOrEmptyStrings..............................................................................
+
+    /**
+     * Process each line, removing trailing empty {@link String} except the first,
+     * returning a new instance if any empties were removed.
+     * <pre>
+     * A,B,C,,
+     * D,,E
+     *
+     * F
+     *
+     * A,B,C
+     * D,,E
+     *
+     * F
+     * /pre>
+     */
+    @Override
+    public final T removeTrailingNullOrEmptyStrings() {
+        final int newSize = this.size();
+
+        final List<DelimiterStringListImplElement> before = this.strings;
+        final List<DelimiterStringListImplElement> after = Lists.array();
+
+        int i = 0;
+
+        while (i < newSize) {
+            final int startOfLine = i;
+            int lastNonEmpty = i;
+            int endOfLine = i;
+
+            while (endOfLine < newSize) {
+                final DelimiterStringListImplElement string = before.get(endOfLine);
+
+                if (false == string.string.isEmpty()) {
+                    // copy the empty strings between $startOfLine and  $endOfLine
+                    for (int j = lastNonEmpty; j < endOfLine; j++) {
+                        after.add(
+                            before.get(j)
+                        );
+                    }
+                    after.add(string);
+                    lastNonEmpty = endOfLine + 1;
+
+                    endOfLine++;
+
+                    if (string.isLineBreak()) {
+                        break;
+                    }
+                } else {
+
+                    if (string.isLineBreak()) {
+                        // special case so empty lines are empty as an empty string with a line-break
+                        if (startOfLine == endOfLine) {
+                            after.add(string);
+
+                            endOfLine++; // next
+                            break;
+                        }
+
+                        final int last = after.size() - 1;
+
+                        after.set(
+                            last,
+                            after.get(last)
+                                .setLineBreak()
+                        );
+
+                        endOfLine++; // next
+                        break;
+                    }
+
+                    endOfLine++; // next
+                }
+            }
+
+            i = endOfLine;
+        }
+
+        return after.size() == newSize ?
+            (T) this :
+            this.replaceStrings(after);
+    }
+
     // HasDelimiterSeparatedValuesKind..................................................................................
 
     @Override

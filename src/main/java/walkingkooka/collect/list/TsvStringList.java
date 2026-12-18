@@ -116,13 +116,6 @@ public final class TsvStringList extends DelimiterStringListImpl<TsvStringList> 
             new TsvStringList(strings);
     }
 
-    // CanRemoveTrailingNullOrEmptyStrings..............................................................................
-
-    @Override
-    public TsvStringList removeTrailingNullOrEmptyStrings() {
-        return (TsvStringList) super.removeTrailingNullOrEmptyStrings();
-    }
-
     // HasTextWithSeparator.............................................................................................
 
     public final static CharacterConstant SEPARATOR = CharacterConstant.TAB;

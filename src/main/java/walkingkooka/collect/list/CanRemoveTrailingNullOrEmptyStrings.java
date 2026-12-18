@@ -17,8 +17,6 @@
 
 package walkingkooka.collect.list;
 
-import walkingkooka.text.CharSequences;
-
 /**
  * An {@link ImmutableList} that removes all null/empty {@link String} elements after the last non null {@link String} element.
  */
@@ -27,21 +25,5 @@ public interface CanRemoveTrailingNullOrEmptyStrings extends ImmutableList<Strin
     /**
      * Returns an instance with any trailing null or empty {@link String} removed.
      */
-    default ImmutableList<String> removeTrailingNullOrEmptyStrings() {
-        int newSize = this.size();
-
-        while (newSize > 0) {
-            if (false == CharSequences.isNullOrEmpty(this.get(newSize - 1))) {
-                break;
-            }
-            newSize--;
-        }
-
-        return this.setElements(
-            this.subList(
-                0,
-                newSize
-            )
-        );
-    }
+    ImmutableList<String> removeTrailingNullOrEmptyStrings();
 }

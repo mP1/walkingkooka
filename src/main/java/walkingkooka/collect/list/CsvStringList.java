@@ -113,13 +113,6 @@ public final class CsvStringList extends DelimiterStringListImpl<CsvStringList> 
             new CsvStringList(strings);
     }
 
-    // CanRemoveTrailingNullOrEmptyStrings..............................................................................
-
-    @Override
-    public CsvStringList removeTrailingNullOrEmptyStrings() {
-        return (CsvStringList) super.removeTrailingNullOrEmptyStrings();
-    }
-
     // HasTextWithSeparator.............................................................................................
 
     public final static CharacterConstant SEPARATOR = CharacterConstant.COMMA;

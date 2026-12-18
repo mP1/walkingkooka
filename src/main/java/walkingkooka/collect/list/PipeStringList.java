@@ -116,13 +116,6 @@ public final class PipeStringList extends DelimiterStringListImpl<PipeStringList
             new PipeStringList(strings);
     }
 
-    // CanRemoveTrailingNullOrEmptyStrings..............................................................................
-
-    @Override
-    public PipeStringList removeTrailingNullOrEmptyStrings() {
-        return (PipeStringList) super.removeTrailingNullOrEmptyStrings();
-    }
-
     // HasTextWithSeparator.............................................................................................
 
     public final static CharacterConstant SEPARATOR = CharacterConstant.with('|');
