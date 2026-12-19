@@ -17,6 +17,7 @@
 
 package walkingkooka.collect.list;
 
+import walkingkooka.text.HasMultiLineText;
 import walkingkooka.text.HasTextWithSeparator;
 
 /**
@@ -26,5 +27,6 @@ public interface DelimiterStringList extends StringLikeList,
     ImmutableList<String>,
     CanRemoveTrailingNullOrEmptyStrings,
     HasDelimiterSeparatedValuesKind,
+    HasMultiLineText,
     HasTextWithSeparator {
 }

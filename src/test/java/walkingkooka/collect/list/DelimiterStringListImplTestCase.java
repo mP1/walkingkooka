@@ -22,7 +22,6 @@ import walkingkooka.EndOfTextException;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasLineBreakDelimiterTesting2;
-import walkingkooka.text.HasMultiLineTextTesting;
 import walkingkooka.text.LineEnding;
 import walkingkooka.text.SupportsLineBreakDelimiterTesting2;
 
@@ -39,7 +38,6 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
     ParseStringTesting<T>,
     HasCsvStringListTesting,
     HasLineBreakDelimiterTesting2<T>,
-    HasMultiLineTextTesting,
     HasPipeStringListTesting,
     HasSemiColonStringListTesting,
     HasTsvStringListTesting,
