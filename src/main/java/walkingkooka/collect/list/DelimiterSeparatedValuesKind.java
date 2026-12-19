@@ -311,6 +311,7 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList>
 
     private final static char DOUBLE_QUOTE_CHAR = '"';
 
+    // @Visible DelimiterStringListBUilderImpl.build
     T setElements(final List<DelimiterStringListImplElement> elements) {
         return this.setElements.apply(elements);
     }
