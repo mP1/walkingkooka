@@ -75,12 +75,12 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList>
     );
 
     private DelimiterSeparatedValuesKind(final char character,
-                                         final Function<List<DelimiterStringListImplElement>, T> setElements,
+                                         final Function<List<DelimiterStringListImplElement>, T> newInstance,
                                          final T empty,
                                          final FileExtension fileExtension) {
         super();
         this.character = character;
-        this.setElements = setElements;
+        this.newInstance = newInstance;
 
         this.empty = empty;
 
@@ -302,7 +302,7 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList>
                 );
         }
 
-        return this.setElements.apply(strings);
+        return this.newInstance.apply(strings);
     }
 
     private final static char CR_CHAR = '\r';
@@ -311,12 +311,7 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList>
 
     private final static char DOUBLE_QUOTE_CHAR = '"';
 
-    // @Visible DelimiterStringListBUilderImpl.build
-    T setElements(final List<DelimiterStringListImplElement> elements) {
-        return this.setElements.apply(elements);
-    }
-
-    private final Function<List<DelimiterStringListImplElement>, T> setElements;
+    final Function<List<DelimiterStringListImplElement>, T> newInstance;
 
     /**
      * Getter that returns the matching empty {@link DelimiterStringList} which also has this {@link DelimiterSeparatedValuesKind}.

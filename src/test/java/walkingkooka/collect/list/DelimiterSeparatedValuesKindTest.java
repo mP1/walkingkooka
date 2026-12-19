@@ -135,7 +135,7 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
         );
     }
 
-    // setElements......................................................................................................
+    // newInstance......................................................................................................
 
     private final static List<String> STRINGS = Lists.of(
         "AA",
@@ -148,8 +148,8 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
         .collect(Collectors.toList());
 
     @Test
-    public void testSetElementsWithComma() {
-        this.setElementsAndCheck(
+    public void testNewInstanceWithComma() {
+        this.newInstanceAndCheck(
             DelimiterSeparatedValuesKind.COMMA,
             ELEMENTS,
             CsvStringList.EMPTY.setElements(STRINGS)
@@ -157,20 +157,20 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
     }
 
     @Test
-    public void testSetElementsWithTab() {
-        this.setElementsAndCheck(
+    public void testNewInstanceWithTab() {
+        this.newInstanceAndCheck(
             DelimiterSeparatedValuesKind.TAB,
             ELEMENTS,
             TsvStringList.EMPTY.setElements(STRINGS)
         );
     }
 
-    private <T extends DelimiterStringListImpl<T>> void setElementsAndCheck(final DelimiterSeparatedValuesKind<T> values,
+    private <T extends DelimiterStringListImpl<T>> void newInstanceAndCheck(final DelimiterSeparatedValuesKind<T> values,
                                                                             final List<DelimiterStringListImplElement> elements,
                                                                             final T expected) {
         this.checkEquals(
             expected,
-            values.setElements(elements)
+            values.newInstance.apply(elements)
         );
     }
 
