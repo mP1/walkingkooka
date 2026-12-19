@@ -18,7 +18,6 @@
 package walkingkooka.collect.list;
 
 import walkingkooka.text.CharacterConstant;
-import walkingkooka.text.HasMultiLineText;
 import walkingkooka.text.LineEnding;
 import walkingkooka.text.MultiLineText;
 import walkingkooka.text.SupportsLineBreakDelimiter;
@@ -41,7 +40,6 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
     HasPipeStringList,
     HasSemiColonStringList,
     HasTsvStringList,
-    HasMultiLineText,
     SupportsLineBreakDelimiter<T> {
 
     /**
