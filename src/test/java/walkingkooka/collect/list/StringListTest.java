@@ -13,7 +13,7 @@ public final class StringListTest implements ListTesting2<StringList, String>,
     PublicClassTesting<StringList>,
     CanRemoveTrailingNullOrEmptyStringsTesting,
     ImmutableListTesting<StringList, String>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<StringList, String>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<StringList>,
     HasMultiLineTextTesting,
     StringLikeListTesting2<StringList> {
 
