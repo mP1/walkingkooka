@@ -26,20 +26,27 @@ public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringList 
     HasTsvStringList {
 
     @Override
+    default CsvStringList csvStringList() {
+        return this.toDelimiterStringList(DelimiterSeparatedValuesKind.COMMA);
+    }
+
+    @Override
     default PipeStringList pipeStringList() {
-        return this.csvStringList()
-            .pipeStringList();
+        return this.toDelimiterStringList(DelimiterSeparatedValuesKind.PIPE);
     }
     
     @Override
     default SemiColonStringList semiColonStringList() {
-        return this.csvStringList()
-            .semiColonStringList();
+        return this.toDelimiterStringList(DelimiterSeparatedValuesKind.SEMI_COLON);
     }
     
     @Override
     default TsvStringList tsvStringList() {
-        return this.csvStringList()
-            .tsvStringList();
+        return this.toDelimiterStringList(DelimiterSeparatedValuesKind.TAB);
     }
+
+    /**
+     * Create a {@link DelimiterStringList} using the given {@link DelimiterSeparatedValuesKind} helpers.
+     */
+    <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> kind);
 }
