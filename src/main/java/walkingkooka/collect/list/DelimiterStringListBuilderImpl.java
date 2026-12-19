@@ -85,7 +85,7 @@ final class DelimiterStringListBuilderImpl<T extends DelimiterStringList> implem
     public T build() throws BuilderException {
         return Cast.to(
             this.delimiterSeparatedValuesKind()
-            .setElements(this.strings)
+                .newInstance.apply(this.strings)
         );
     }
 
