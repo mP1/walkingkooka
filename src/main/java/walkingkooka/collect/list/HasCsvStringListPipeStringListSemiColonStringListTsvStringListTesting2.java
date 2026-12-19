@@ -19,7 +19,18 @@ package walkingkooka.collect.list;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<T extends HasCsvStringListPipeStringListSemiColonStringListTsvStringList> extends HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting {
+
+    @Test
+    default void testToDelimiterStringListWithNullDelimiterSeparatedValuesKindFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+                .toDelimiterStringList(null)
+        );
+    }
 
     @Test
     default void testCsvStringListAndTsvStringListRoundtrip() {
