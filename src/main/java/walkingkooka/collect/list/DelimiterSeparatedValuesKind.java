@@ -318,6 +318,9 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList>
 
     private final Function<List<DelimiterStringListImplElement>, T> setElements;
 
+    /**
+     * Getter that returns the matching empty {@link DelimiterStringList} which also has this {@link DelimiterSeparatedValuesKind}.
+     */
     public T empty() {
         return this.empty;
     }
