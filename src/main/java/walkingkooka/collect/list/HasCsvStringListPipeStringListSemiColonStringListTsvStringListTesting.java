@@ -22,4 +22,14 @@ public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringListT
     HasSemiColonStringListTesting,
     HasTsvStringListTesting,
     ListTesting {
+
+    default <T extends DelimiterStringList> void toDelimiterStringListAndCheck(final HasCsvStringListPipeStringListSemiColonStringListTsvStringList has,
+                                                                               final DelimiterSeparatedValuesKind<T> kind,
+                                                                               final T expected) {
+        this.checkEquals(
+            expected,
+            has.toDelimiterStringList(kind),
+            has::toString
+        );
+    }
 }
