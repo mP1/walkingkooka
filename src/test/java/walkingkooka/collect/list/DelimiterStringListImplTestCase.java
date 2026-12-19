@@ -37,7 +37,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringListImpl<T>> implements DelimiterStringListTesting2<T>,
     ParseStringTesting<T>,
-    CanRemoveTrailingNullOrEmptyStringsTesting,
     HasCsvStringListTesting,
     HasLineBreakDelimiterTesting2<T>,
     HasMultiLineTextTesting,
