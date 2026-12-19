@@ -329,6 +329,9 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList>
 
     // escape...........................................................................................................
 
+    /**
+     * Escapes the given raw {@link String text} using CSV escaping rules, making it safe for the text representation.
+     */
     public String escape(final String text) {
         String escaped = text;
 
@@ -353,6 +356,9 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList>
 
     // unescape.........................................................................................................
 
+    /**
+     * THe inverse of {@link #escape(String)}.
+     */
     public String unescape(final String text) {
         Objects.requireNonNull(text, "text");
 
