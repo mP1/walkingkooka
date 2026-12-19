@@ -35,8 +35,7 @@ import java.util.stream.Collectors;
  * Base class for both {@link CsvStringList} and {@link TsvStringList}.
  */
 abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> extends AbstractList<String>
-    implements CanRemoveTrailingNullOrEmptyStrings,
-    DelimiterStringList,
+    implements DelimiterStringList,
     ImmutableListDefaults<T, String>,
     HasCsvStringList,
     HasPipeStringList,
