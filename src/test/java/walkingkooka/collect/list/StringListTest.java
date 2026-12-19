@@ -249,7 +249,7 @@ public final class StringListTest implements ListTesting2<StringList, String>,
         );
     }
 
-    // HasCsvStringList.................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Test
     public void testCsvStringList() {

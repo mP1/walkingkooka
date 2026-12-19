@@ -101,18 +101,16 @@ public final class StringList extends AbstractList<String>
             new StringList(strings);
     }
 
-    // HasCsvStringList.................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
-    /**
-     * Converts this {@link StringList} into a {@link CsvStringList} with null elements converted into empty strings.
-     */
     @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.EMPTY.setElements(
-            this.strings.stream()
-                .map((final String string) -> CharSequences.nullToEmpty(string).toString())
-                .collect(Collectors.toList())
-        );
+    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> kind) {
+        return (T) kind.empty()
+            .setElements(
+                this.strings.stream()
+                    .map((final String string) -> CharSequences.nullToEmpty(string).toString())
+                    .collect(Collectors.toList())
+            );
     }
 
     // HasMultiLineText.................................................................................................
