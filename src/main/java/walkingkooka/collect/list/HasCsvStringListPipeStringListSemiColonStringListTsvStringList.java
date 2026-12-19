@@ -17,10 +17,13 @@
 
 package walkingkooka.collect.list;
 
+import java.util.Collection;
+
 /**
  * Uses {@link HasCsvStringList} to create a {@link PipeStringList} or {@link SemiColonStringList} or {@link TsvStringList}.
  */
-public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringList extends HasCsvStringList,
+public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringList<E> extends Collection<E>,
+    HasCsvStringList,
     HasPipeStringList,
     HasSemiColonStringList,
     HasTsvStringList {

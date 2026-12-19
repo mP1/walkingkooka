@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
 public final class StringList extends AbstractList<String>
     implements ImmutableListDefaults<StringList, String>,
     CanRemoveTrailingNullOrEmptyStrings,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList<String>,
     HasMultiLineText,
     StringLikeList {
 
