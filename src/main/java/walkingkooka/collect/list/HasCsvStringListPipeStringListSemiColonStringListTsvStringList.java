@@ -48,5 +48,5 @@ public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringList 
     /**
      * Create a {@link DelimiterStringList} using the given {@link DelimiterSeparatedValuesKind} helpers.
      */
-    <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> kind);
+    <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> kind);
 }
