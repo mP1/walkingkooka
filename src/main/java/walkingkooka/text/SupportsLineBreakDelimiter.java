@@ -17,13 +17,14 @@
 
 package walkingkooka.text;
 
-import java.util.List;
+import walkingkooka.collect.list.HasLines;
 
 /**
  * Supports a collection of values to also support {@link LineEnding} as the separator rather than the normal separator.
  */
 public interface SupportsLineBreakDelimiter<T extends SupportsLineBreakDelimiter<T>>
-    extends HasLineBreakDelimiter {
+    extends HasLines<T>,
+    HasLineBreakDelimiter {
 
     /**
      * Mark the last value as terminated by a line break rather than the default separator.
@@ -64,9 +65,4 @@ public interface SupportsLineBreakDelimiter<T extends SupportsLineBreakDelimiter
      * {@link String} when producing text.
      */
     T setAllLineBreaks();
-
-    /**
-     * Returns a {@link List} containing all the lines.
-     */
-    List<T> lines();
 }

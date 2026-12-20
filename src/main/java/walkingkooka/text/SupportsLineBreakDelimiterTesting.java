@@ -18,12 +18,14 @@
 package walkingkooka.text;
 
 import walkingkooka.Cast;
+import walkingkooka.collect.list.HasLinesTesting;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-public interface SupportsLineBreakDelimiterTesting extends HasLineBreakDelimiterTesting {
+public interface SupportsLineBreakDelimiterTesting extends HasLinesTesting,
+    HasLineBreakDelimiterTesting {
 
     default void lastLineBreakAndCheck(final SupportsLineBreakDelimiter<?> collection) {
         this.setLineBreakAndCheck(
