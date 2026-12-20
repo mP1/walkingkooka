@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.EndOfTextException;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.test.ParseStringTesting;
-import walkingkooka.text.HasLineBreakDelimiterTesting2;
+import walkingkooka.text.HasLineBreaksTesting2;
 import walkingkooka.text.LineEnding;
 import walkingkooka.text.SupportsLineBreakDelimiterTesting2;
 
@@ -37,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringListImpl<T>> implements DelimiterStringListTesting2<T>,
     ParseStringTesting<T>,
     HasCsvStringListTesting,
-    HasLineBreakDelimiterTesting2<T>,
+    HasLineBreaksTesting2<T>,
     HasPipeStringListTesting,
     HasSemiColonStringListTesting,
     HasTsvStringListTesting,

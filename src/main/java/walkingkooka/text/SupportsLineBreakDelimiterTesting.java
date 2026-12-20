@@ -25,7 +25,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 public interface SupportsLineBreakDelimiterTesting extends HasLinesTesting,
-    HasLineBreakDelimiterTesting {
+    HasLineBreaksTesting {
 
     default void lastLineBreakAndCheck(final SupportsLineBreakDelimiter<?> collection) {
         this.setLineBreakAndCheck(

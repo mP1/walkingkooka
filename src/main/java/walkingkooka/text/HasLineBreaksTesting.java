@@ -1,3 +1,4 @@
+
 /*
  * Copyright 2019 Miroslav Pokorny (github.com/mP1)
  *
@@ -17,15 +18,17 @@
 
 package walkingkooka.text;
 
-import walkingkooka.Cast;
-import walkingkooka.reflect.PublicClassTesting;
+import walkingkooka.test.Testing;
 
-public final class HasLineBreakDelimiterTesting2Test implements PublicClassTesting<HasLineBreakDelimiterTesting2<?>> {
+public interface HasLineBreaksTesting extends Testing {
 
-    // class............................................................................................................
-
-    @Override
-    public Class<HasLineBreakDelimiterTesting2<?>> type() {
-        return Cast.to(HasLineBreakDelimiterTesting2.class);
+    default void lineBreakAndCheck(final HasLineBreaks has,
+                                   final int index,
+                                   final boolean expected) {
+        this.checkEquals(
+            expected,
+            has.lineBreak(index),
+            () -> "index " + index
+        );
     }
 }

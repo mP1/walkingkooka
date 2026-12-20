@@ -20,10 +20,10 @@ package walkingkooka.text;
 
 import walkingkooka.reflect.PublicClassTesting;
 
-public final class HasLineBreakDelimiterTest implements PublicClassTesting<HasLineBreakDelimiter> {
+public final class HasLineBreaksTest implements PublicClassTesting<HasLineBreaks> {
 
     @Override
-    public Class<HasLineBreakDelimiter> type() {
-        return HasLineBreakDelimiter.class;
+    public Class<HasLineBreaks> type() {
+        return HasLineBreaks.class;
     }
 }
