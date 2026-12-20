@@ -18,7 +18,6 @@
 package walkingkooka.collect.list;
 
 import walkingkooka.text.CharacterConstant;
-import walkingkooka.text.HasLines;
 import walkingkooka.text.LineEnding;
 import walkingkooka.text.MultiLineText;
 import walkingkooka.text.TextContext;
@@ -34,13 +33,12 @@ import java.util.stream.Collectors;
  * Base class for both {@link CsvStringList} and {@link TsvStringList}.
  */
 abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> extends AbstractList<String>
-    implements DelimiterStringList,
+    implements DelimiterStringList<T>,
     ImmutableListDefaults<T, String>,
     HasCsvStringList,
     HasPipeStringList,
     HasSemiColonStringList,
-    HasTsvStringList,
-    HasLines<T> {
+    HasTsvStringList {
 
     /**
      * Package private ctor use #parse or any would be mutator methods.
