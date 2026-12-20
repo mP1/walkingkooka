@@ -17,6 +17,8 @@
 
 package walkingkooka.text;
 
+import java.util.List;
+
 /**
  * Supports a collection of values to also support {@link LineEnding} as the separator rather than the normal separator.
  */
@@ -62,4 +64,9 @@ public interface SupportsLineBreakDelimiter<T extends SupportsLineBreakDelimiter
      * {@link String} when producing text.
      */
     T setAllLineBreaks();
+
+    /**
+     * Returns a {@link List} containing all the lines.
+     */
+    List<T> lines();
 }

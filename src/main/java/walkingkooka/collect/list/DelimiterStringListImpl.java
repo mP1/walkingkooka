@@ -50,55 +50,6 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
         this.strings = strings;
     }
 
-    /**
-     * Returns a {@link List} containing all the lines.
-     */
-    public final List<T> lines() {
-        if (null == this.lines) {
-            final List<DelimiterStringListImplElement> strings = this.strings;
-            final List<T> lines = Lists.array();
-
-            int first = 0;
-            int last = 0;
-
-            for (final DelimiterStringListImplElement string : strings) {
-                if (string.isLineBreak()) {
-                    last++;
-
-                    lines.add(
-                        this.subList(
-                            first,
-                            last
-                        )
-                    );
-
-                    first = last;
-                    continue;
-                }
-
-                last++;
-            }
-
-            // last line might not have a trailing EOL
-            if (first != last) {
-                lines.add(
-                    this.subList(
-                        first,
-                        last
-                    )
-                );
-            }
-
-            this.lines = Lists.readOnly(lines);
-        }
-        return this.lines;
-    }
-
-    /**
-     * Lazy cache of the list holding lines within this {@link DelimiterStringListImpl}.
-     */
-    private List<T> lines;
-
     // ImmutableList....................................................................................................
 
     @Override
@@ -446,6 +397,55 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
                 .collect(Collectors.toList())
         );
     }
+
+    /**
+     * Returns a {@link List} containing all the lines.
+     */
+    public final List<T> lines() {
+        if (null == this.lines) {
+            final List<DelimiterStringListImplElement> strings = this.strings;
+            final List<T> lines = Lists.array();
+
+            int first = 0;
+            int last = 0;
+
+            for (final DelimiterStringListImplElement string : strings) {
+                if (string.isLineBreak()) {
+                    last++;
+
+                    lines.add(
+                        this.subList(
+                            first,
+                            last
+                        )
+                    );
+
+                    first = last;
+                    continue;
+                }
+
+                last++;
+            }
+
+            // last line might not have a trailing EOL
+            if (first != last) {
+                lines.add(
+                    this.subList(
+                        first,
+                        last
+                    )
+                );
+            }
+
+            this.lines = Lists.readOnly(lines);
+        }
+        return this.lines;
+    }
+
+    /**
+     * Lazy cache of the list holding lines within this {@link DelimiterStringListImpl}.
+     */
+    private List<T> lines;
 
     // CanRemoveTrailingNullOrEmptyStrings..............................................................................
 
