@@ -17,16 +17,18 @@
 
 package walkingkooka.collect.list;
 
+import walkingkooka.text.HasLines;
 import walkingkooka.text.HasMultiLineText;
 import walkingkooka.text.HasTextWithSeparator;
 
 /**
  * An {@link ImmutableList} of {@link String string values} with a delimiter such as CSV
  */
-public interface DelimiterStringList extends StringLikeList,
+public interface DelimiterStringList<T extends DelimiterStringList<T>> extends StringLikeList,
     ImmutableList<String>,
     CanRemoveTrailingNullOrEmptyStrings,
     HasDelimiterSeparatedValuesKind,
+    HasLines<T>,
     HasMultiLineText,
     HasTextWithSeparator {
 }
