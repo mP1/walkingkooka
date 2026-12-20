@@ -15,15 +15,17 @@
  *
  */
 
-package walkingkooka.collect.list;
+package walkingkooka.text;
 
 import walkingkooka.Cast;
 import walkingkooka.reflect.PublicClassTesting;
 
-public final class HasLinesTest implements PublicClassTesting<HasLines<?>> {
+public final class HasLinesTesting2Test implements PublicClassTesting<HasLinesTesting2<?>> {
+
+    // class............................................................................................................
 
     @Override
-    public Class<HasLines<?>> type() {
-        return Cast.to(HasLines.class);
+    public Class<HasLinesTesting2<?>> type() {
+        return Cast.to(HasLinesTesting2.class);
     }
 }

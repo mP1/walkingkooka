@@ -18,33 +18,51 @@
 package walkingkooka.text;
 
 import walkingkooka.Cast;
-import walkingkooka.collect.list.HasLinesTesting;
+import walkingkooka.test.Testing;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-public interface SupportsLineBreakDelimiterTesting extends HasLinesTesting,
-    HasLineBreaksTesting {
+public interface HasLinesTesting extends Testing {
 
-    default void lastLineBreakAndCheck(final SupportsLineBreakDelimiter<?> collection) {
+    default <T extends HasLines<T>> void linesAndCheck(final T has,
+                                                       final List<T> expected) {
+        this.checkEquals(
+            expected,
+            has.lines(),
+            has::toString
+        );
+    }
+
+    default void lineBreakAndCheck(final HasLines<?> has,
+                                   final int index,
+                                   final boolean expected) {
+        this.checkEquals(
+            expected,
+            has.lineBreak(index),
+            () -> "index " + index
+        );
+    }
+
+    default void lastLineBreakAndCheck(final HasLines<?> has) {
         this.setLineBreakAndCheck(
-            Cast.to(collection),
-            collection.size(),
+            Cast.to(has),
+            has.size(),
             Cast.to(
-                collection.setLineBreak(
-                    collection.size()
+                has.setLineBreak(
+                    has.size()
                 )
             )
         );
     }
 
-    default <T extends SupportsLineBreakDelimiter<T>> void setLineBreakAndCheck(final T collection,
-                                                                                final int index,
-                                                                                final T expected) {
-        final T after = collection.setLineBreak(index);
+    default <T extends HasLines<T>> void setLineBreakAndCheck(final T has,
+                                                              final int index,
+                                                              final T expected) {
+        final T after = has.setLineBreak(index);
 
-        if (collection.equals(expected)) {
+        if (has.equals(expected)) {
             assertSame(
                 expected,
                 after,
@@ -65,16 +83,16 @@ public interface SupportsLineBreakDelimiterTesting extends HasLinesTesting,
         );
     }
 
-    default <T extends SupportsLineBreakDelimiter<T>> void setOrRemoveLineBreakAndCheck(final T collection,
-                                                                                        final int index,
-                                                                                        final boolean lineBreak,
-                                                                                        final T expected) {
-        final T after = collection.setOrRemoveLineBreak(
+    default <T extends HasLines<T>> void setOrRemoveLineBreakAndCheck(final T has,
+                                                                      final int index,
+                                                                      final boolean lineBreak,
+                                                                      final T expected) {
+        final T after = has.setOrRemoveLineBreak(
             index,
             lineBreak
         );
 
-        if (collection.equals(expected)) {
+        if (has.equals(expected)) {
             assertSame(
                 expected,
                 after,
@@ -95,14 +113,14 @@ public interface SupportsLineBreakDelimiterTesting extends HasLinesTesting,
         );
     }
 
-    default <T extends SupportsLineBreakDelimiter<T>> void removeLineBreakAndCheck(final T collection,
-                                                                                   final int index,
-                                                                                   final T expected) {
-        final T after = collection.removeLineBreak(
+    default <T extends HasLines<T>> void removeLineBreakAndCheck(final T has,
+                                                                 final int index,
+                                                                 final T expected) {
+        final T after = has.removeLineBreak(
             index
         );
 
-        if (collection.equals(expected)) {
+        if (has.equals(expected)) {
             assertSame(
                 expected,
                 after,
@@ -120,15 +138,6 @@ public interface SupportsLineBreakDelimiterTesting extends HasLinesTesting,
             after,
             index,
             false
-        );
-    }
-
-    default <T extends SupportsLineBreakDelimiter<T>> void linesAndCheck(final T list,
-                                                                         final List<T> expected) {
-        this.checkEquals(
-            expected,
-            list.lines(),
-            list::toString
         );
     }
 }
