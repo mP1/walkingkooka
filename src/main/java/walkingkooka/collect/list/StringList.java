@@ -104,7 +104,7 @@ public final class StringList extends AbstractList<String>
     // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
-    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> kind) {
+    public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> kind) {
         return (T) kind.empty()
             .setElements(
                 this.strings.stream()
