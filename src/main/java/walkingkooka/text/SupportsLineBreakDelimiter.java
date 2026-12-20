@@ -24,7 +24,7 @@ import walkingkooka.collect.list.HasLines;
  */
 public interface SupportsLineBreakDelimiter<T extends SupportsLineBreakDelimiter<T>>
     extends HasLines<T>,
-    HasLineBreakDelimiter {
+    HasLineBreaks {
 
     /**
      * Mark the last value as terminated by a line break rather than the default separator.

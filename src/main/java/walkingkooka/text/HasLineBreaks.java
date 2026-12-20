@@ -17,15 +17,18 @@
 
 package walkingkooka.text;
 
-import walkingkooka.reflect.PublicClassTesting;
+/**
+ * Supports a collection of values to also support {@link LineEnding} as the separator rather than the normal separator.
+ */
+public interface HasLineBreaks {
 
-public final class HasLineBreakDelimiterTestingTest implements HasLineBreakDelimiterTesting,
-    PublicClassTesting<HasLineBreakDelimiterTesting> {
+    /**
+     * Returns the current number of values.
+     */
+    int size();
 
-    // class............................................................................................................
-
-    @Override
-    public Class<HasLineBreakDelimiterTesting> type() {
-        return HasLineBreakDelimiterTesting.class;
-    }
+    /**
+     * Returns a boolean if the given position will use a {@link LineEnding} rather than the separator.
+     */
+    boolean lineBreak(final int index);
 }

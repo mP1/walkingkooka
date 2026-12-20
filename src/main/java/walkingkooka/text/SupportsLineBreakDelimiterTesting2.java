@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public interface SupportsLineBreakDelimiterTesting2<T extends SupportsLineBreakDelimiter<T>> extends SupportsLineBreakDelimiterTesting,
-    HasLineBreakDelimiterTesting2<T> {
+    HasLineBreaksTesting2<T> {
 
     // lastLineBreaks...................................................................................................
 

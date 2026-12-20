@@ -1,4 +1,3 @@
-
 /*
  * Copyright 2019 Miroslav Pokorny (github.com/mP1)
  *
@@ -18,17 +17,15 @@
 
 package walkingkooka.text;
 
-import walkingkooka.test.Testing;
+import walkingkooka.reflect.PublicClassTesting;
 
-public interface HasLineBreakDelimiterTesting extends Testing {
+public final class HasLineBreaksTestingTest implements HasLineBreaksTesting,
+    PublicClassTesting<HasLineBreaksTesting> {
 
-    default void lineBreakAndCheck(final HasLineBreakDelimiter has,
-                                   final int index,
-                                   final boolean expected) {
-        this.checkEquals(
-            expected,
-            has.lineBreak(index),
-            () -> "index " + index
-        );
+    // class............................................................................................................
+
+    @Override
+    public Class<HasLineBreaksTesting> type() {
+        return HasLineBreaksTesting.class;
     }
 }
