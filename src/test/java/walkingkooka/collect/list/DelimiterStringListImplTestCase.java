@@ -305,15 +305,6 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
         );
     }
 
-    private void linesAndCheck(final T list,
-                               final List<T> expected) {
-        this.checkEquals(
-            expected,
-            list.lines(),
-            list::toString
-        );
-    }
-
     @Test
     public final void testLinesReadOnly() {
         assertThrows(

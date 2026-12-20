@@ -19,6 +19,8 @@ package walkingkooka.text;
 
 import walkingkooka.Cast;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 public interface SupportsLineBreakDelimiterTesting extends HasLineBreakDelimiterTesting {
@@ -116,6 +118,15 @@ public interface SupportsLineBreakDelimiterTesting extends HasLineBreakDelimiter
             after,
             index,
             false
+        );
+    }
+
+    default <T extends SupportsLineBreakDelimiter<T>> void linesAndCheck(final T list,
+                                                                         final List<T> expected) {
+        this.checkEquals(
+            expected,
+            list.lines(),
+            list::toString
         );
     }
 }
