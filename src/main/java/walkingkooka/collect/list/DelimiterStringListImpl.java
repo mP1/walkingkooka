@@ -18,9 +18,9 @@
 package walkingkooka.collect.list;
 
 import walkingkooka.text.CharacterConstant;
+import walkingkooka.text.HasLines;
 import walkingkooka.text.LineEnding;
 import walkingkooka.text.MultiLineText;
-import walkingkooka.text.SupportsLineBreakDelimiter;
 import walkingkooka.text.TextContext;
 
 import java.util.AbstractList;
@@ -40,7 +40,7 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
     HasPipeStringList,
     HasSemiColonStringList,
     HasTsvStringList,
-    SupportsLineBreakDelimiter<T> {
+    HasLines<T> {
 
     /**
      * Package private ctor use #parse or any would be mutator methods.

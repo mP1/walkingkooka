@@ -15,17 +15,15 @@
  *
  */
 
-package walkingkooka.collect.list;
+package walkingkooka.text;
 
-import java.util.List;
+import walkingkooka.Cast;
+import walkingkooka.reflect.PublicClassTesting;
 
-/**
- * Supports getting lines from a larger collection of values, such as {@link walkingkooka.collect.list.CsvStringList}.
- */
-public interface HasLines<T extends HasLines<T>> {
+public final class HasLinesTest implements PublicClassTesting<HasLines<?>> {
 
-    /**
-     * Returns a {@link List} containing all the lines.
-     */
-    List<T> lines();
+    @Override
+    public Class<HasLines<?>> type() {
+        return Cast.to(HasLines.class);
+    }
 }

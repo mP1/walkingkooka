@@ -17,15 +17,12 @@
 
 package walkingkooka.text;
 
-import walkingkooka.Cast;
 import walkingkooka.reflect.PublicClassTesting;
 
-public final class HasLineBreaksTesting2Test implements PublicClassTesting<HasLineBreaksTesting2<?>> {
-
-    // class............................................................................................................
+public final class HasLinesTestingTest implements PublicClassTesting<HasLinesTesting> {
 
     @Override
-    public Class<HasLineBreaksTesting2<?>> type() {
-        return Cast.to(HasLineBreaksTesting2.class);
+    public Class<HasLinesTesting> type() {
+        return HasLinesTesting.class;
     }
 }

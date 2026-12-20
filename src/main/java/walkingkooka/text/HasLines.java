@@ -17,14 +17,27 @@
 
 package walkingkooka.text;
 
-import walkingkooka.collect.list.HasLines;
+import java.util.List;
 
 /**
- * Supports a collection of values to also support {@link LineEnding} as the separator rather than the normal separator.
+ * Supports lines that may belong to text or a list of values.
  */
-public interface SupportsLineBreakDelimiter<T extends SupportsLineBreakDelimiter<T>>
-    extends HasLines<T>,
-    HasLineBreaks {
+public interface HasLines<T extends HasLines<T>>  {
+
+    /**
+     * Returns a {@link List} containing all the lines.
+     */
+    List<T> lines();
+
+    /**
+     * Returns the current number of values.
+     */
+    int size();
+
+    /**
+     * Returns a boolean if the given position will use a {@link LineEnding} rather than the separator.
+     */
+    boolean lineBreak(final int index);
 
     /**
      * Mark the last value as terminated by a line break rather than the default separator.
@@ -39,12 +52,12 @@ public interface SupportsLineBreakDelimiter<T extends SupportsLineBreakDelimiter
     }
 
     /**
-     * Returns a {@link SupportsLineBreakDelimiter} without a link break set to the true at the given position.
+     * Returns a {@link HasLines} without a link break set to the true at the given position.
      */
     T setLineBreak(final int index);
 
     /**
-     * Returns a {@link SupportsLineBreakDelimiter} without a link break at the given position.
+     * Returns a {@link HasLines} without a link break at the given position.
      */
     T removeLineBreak(final int index);
 
@@ -56,12 +69,12 @@ public interface SupportsLineBreakDelimiter<T extends SupportsLineBreakDelimiter
     }
 
     /**
-     * Returns a {@link SupportsLineBreakDelimiter} with all line breaks cleared.
+     * Returns a {@link HasLines} with all line breaks cleared.
      */
     T clearAllLineBreaks();
 
     /**
-     * Returns a {@link SupportsLineBreakDelimiter} with all line breaks set. Line endings will be appended to each
+     * Returns a {@link HasLines} with all line breaks set. Line endings will be appended to each
      * {@link String} when producing text.
      */
     T setAllLineBreaks();

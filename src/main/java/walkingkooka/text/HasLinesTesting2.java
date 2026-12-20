@@ -21,23 +21,47 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public interface SupportsLineBreakDelimiterTesting2<T extends SupportsLineBreakDelimiter<T>> extends SupportsLineBreakDelimiterTesting,
-    HasLineBreaksTesting2<T> {
+public interface HasLinesTesting2<T extends HasLines> extends HasLinesTesting {
+
+    // lineBreaks.......................................................................................................
+
+    @Test
+    default void testLineBreakWithNegativeIndexFails() {
+        assertThrows(
+            IndexOutOfBoundsException.class,
+            () -> this.createHasLines()
+                .lineBreak(
+                    -1
+                )
+        );
+    }
+
+    @Test
+    default void testLineBreakWithInvalidIndexFails() {
+        final T has = this.createHasLines();
+
+        assertThrows(
+            IndexOutOfBoundsException.class,
+            () -> has.lineBreak(
+                has.size() + 1
+            )
+        );
+    }
 
     // lastLineBreaks...................................................................................................
 
     @Test
     default void testLastLineBreakWhenEmptyFails() {
-        final T supportsLineBreakDelimiter = this.createSupportsLineBreakDelimiter();
+        final T has = this.createHasLines();
 
         this.checkEquals(
             0,
-            supportsLineBreakDelimiter.size()
+            has.size()
         );
 
         assertThrows(
             IllegalStateException.class,
-            () -> supportsLineBreakDelimiter.lastLineBreak()
+            () -> has.lastLineBreak()
         );
     }
 
@@ -47,19 +71,19 @@ public interface SupportsLineBreakDelimiterTesting2<T extends SupportsLineBreakD
     default void testSetLineBreakWithNegativeIndexFails() {
         assertThrows(
             IndexOutOfBoundsException.class,
-            () -> this.createSupportsLineBreakDelimiter()
+            () -> this.createHasLines()
                 .setLineBreak(-1)
         );
     }
 
     @Test
     default void testSetLineBreakWithInvalidIndexFails() {
-        final T supportsLineBreakDelimiter = this.createSupportsLineBreakDelimiter();
+        final T has = this.createHasLines();
 
         assertThrows(
             IndexOutOfBoundsException.class,
-            () -> supportsLineBreakDelimiter.setLineBreak(
-                supportsLineBreakDelimiter.size() + 1
+            () -> has.setLineBreak(
+                has.size() + 1
             )
         );
     }
@@ -70,7 +94,7 @@ public interface SupportsLineBreakDelimiterTesting2<T extends SupportsLineBreakD
     default void testRemoveLineBreakWithNegativeIndexFails() {
         assertThrows(
             IndexOutOfBoundsException.class,
-            () -> this.createSupportsLineBreakDelimiter()
+            () -> this.createHasLines()
                 .removeLineBreak(
                     -1
                 )
@@ -79,19 +103,15 @@ public interface SupportsLineBreakDelimiterTesting2<T extends SupportsLineBreakD
 
     @Test
     default void testRemoveLineBreakWithInvalidIndexFails() {
-        final T supportsLineBreakDelimiter = this.createSupportsLineBreakDelimiter();
+        final T has = this.createHasLines();
 
         assertThrows(
             IndexOutOfBoundsException.class,
-            () -> supportsLineBreakDelimiter.removeLineBreak(
-                supportsLineBreakDelimiter.size() + 1
+            () -> has.removeLineBreak(
+                has.size() + 1
             )
         );
     }
 
-    default T createHasLineBreakDelimiter() {
-        return this.createSupportsLineBreakDelimiter();
-    }
-
-    T createSupportsLineBreakDelimiter();
+    T createHasLines();
 }
