@@ -95,4 +95,21 @@ final class AutoExpandArrayList<T> extends ArrayList<T> {
             this.add(null);
         }
     }
+
+    /**
+     * Trims or removes any trailing nulls, which may result in a new lesser size.
+     */
+    public void removeTrailingNulls() {
+        int size = this.size();
+
+        while (size > 0) {
+            if (null != this.get(size - 1)) {
+                break;
+            }
+
+            size--;
+        }
+
+        this.setSize(size);
+    }
 }
