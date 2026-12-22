@@ -166,7 +166,125 @@ public final class AutoExpandArrayListTest implements ListTesting2<AutoExpandArr
             list
         );
     }
-    
+
+    // removeTrailingNulls..............................................................................................
+
+    @Test
+    public void testRemoveTrailingNullsWhenEmpty() {
+        this.removeTrailingNullsAndCheck(
+            AutoExpandArrayList.empty()
+        );
+    }
+
+    @Test
+    public void testRemoveTrailingNullsWhenAllNulls() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.setSize(1);
+
+        this.sizeAndCheck(
+            list,
+            1
+        );
+
+        this.removeTrailingNullsAndCheck(
+            list,
+            0
+        );
+    }
+
+    @Test
+    public void testRemoveTrailingNullsWhenAllNulls2() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.setSize(2);
+
+        this.sizeAndCheck(
+            list,
+            2
+        );
+
+        this.removeTrailingNullsAndCheck(
+            list,
+            0
+        );
+    }
+
+    @Test
+    public void testRemoveTrailingNullsWhenNone() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.add("AAA");
+
+        this.removeTrailingNullsAndCheck(
+            list
+        );
+    }
+
+    @Test
+    public void testRemoveTrailingNullsWhenNone2() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.add("AAA");
+        list.add("BBB");
+
+        this.removeTrailingNullsAndCheck(
+            list
+        );
+    }
+
+    @Test
+    public void testRemoveTrailingNullsWhenNoneIgnoresEarlierNull() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.add("AAA");
+        list.add(null);
+        list.add("CCC");
+
+        this.removeTrailingNullsAndCheck(
+            list
+        );
+    }
+
+    @Test
+    public void testRemoveTrailingNullsWhenSomeRemoved() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.add("AAA");
+        list.add("BBB");
+        list.add(null);
+
+        this.removeTrailingNullsAndCheck(
+            list,
+            2
+        );
+    }
+
+    @Test
+    public void testRemoveTrailingNullsWhenSomeRemoved2() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.add("AAA");
+        list.add("BBB");
+        list.add(null);
+        list.add(null);
+
+        this.removeTrailingNullsAndCheck(
+            list,
+            2
+        );
+    }
+
+    private void removeTrailingNullsAndCheck(final AutoExpandArrayList<String> list) {
+        this.removeTrailingNullsAndCheck(
+            list,
+            list.size()
+        );
+    }
+
+    private void removeTrailingNullsAndCheck(final AutoExpandArrayList<String> list,
+                                             final int newSize) {
+        list.removeTrailingNulls();
+
+        this.sizeAndCheck(
+            list,
+            newSize
+        );
+    }
+
     // List.............................................................................................................
     
     @Test
