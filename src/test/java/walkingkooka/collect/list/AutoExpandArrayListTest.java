@@ -20,6 +20,7 @@ package walkingkooka.collect.list;
 import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.collect.iterator.IteratorTesting;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 
 import java.util.Arrays;
@@ -29,7 +30,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class AutoExpandArrayListTest implements ListTesting2<AutoExpandArrayList<String>, String>, 
     IteratorTesting,
-    ThrowableTesting {
+    ThrowableTesting,
+    PublicClassTesting<AutoExpandArrayList<String>> {
 
     // setSize..........................................................................................................
 
