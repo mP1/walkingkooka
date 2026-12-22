@@ -24,7 +24,7 @@ import java.util.ArrayList;
  * greater than the current size. All other methods operate as expected, getting an index outside the range will throw a
  * {@link IndexOutOfBoundsException}.
  */
-final class AutoExpandArrayList<T> extends ArrayList<T> {
+public final class AutoExpandArrayList<T> extends ArrayList<T> {
 
     private static final long serialVersionUID = 4689842813565886828L;
 
