@@ -41,7 +41,7 @@ final public class Lists implements PublicStaticHelper {
     /**
      * {@see AutoExpandArrayList}
      */
-    public static <T> AutoExpandArrayList<T> autoExpandArray() {
+    public static <T> AutoExpandArrayList<T> autoExpand() {
         return AutoExpandArrayList.empty();
     }
 
