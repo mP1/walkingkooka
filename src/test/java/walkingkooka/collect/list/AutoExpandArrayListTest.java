@@ -20,13 +20,155 @@ package walkingkooka.collect.list;
 import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.collect.iterator.IteratorTesting;
+import walkingkooka.reflect.ThrowableTesting;
 
 import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class AutoExpandArrayListTest implements ListTesting2<AutoExpandArrayList<String>, String>, IteratorTesting {
+public final class AutoExpandArrayListTest implements ListTesting2<AutoExpandArrayList<String>, String>, 
+    IteratorTesting,
+    ThrowableTesting {
 
+    // setSize..........................................................................................................
+
+    @Test
+    public void testSetSizeWithNegativeSizeFails() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> AutoExpandArrayList.empty()
+                    .setSize(-12)
+            ),
+            "Invalid size -12 < 0"
+        );
+    }
+
+    @Test
+    public void testSetSizeWithSame() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+
+        this.setSizeAndCheck(
+            list,
+            0
+        );
+    }
+
+    @Test
+    public void testSetSizeWithSame2() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.add("AAA");
+        list.add("BBB");
+
+        this.setSizeAndCheck(
+            list,
+            2,
+            "AAA",
+            "BBB"
+        );
+    }
+
+    @Test
+    public void testSetSizeWithLess() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.add("AAA");
+        list.add("BBB");
+
+        this.setSizeAndCheck(
+            list,
+            1,
+            "AAA"
+        );
+    }
+
+    @Test
+    public void testSetSizeWithLess2() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.add("AAA");
+        list.add("BBB");
+        list.add("CCC");
+
+        this.setSizeAndCheck(
+            list,
+            1,
+            "AAA"
+        );
+    }
+
+    @Test
+    public void testSetSizeWithMore() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.add("AAA");
+        list.add("BBB");
+
+        this.setSizeAndCheck(
+            list,
+            3,
+            "AAA",
+            "BBB",
+            null
+        );
+    }
+
+    @Test
+    public void testSetSizeWithMore2() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.add("AAA");
+        list.add("BBB");
+        list.add("CCC");
+
+        this.setSizeAndCheck(
+            list,
+            4,
+            "AAA",
+            "BBB",
+            "CCC",
+            null // inserted null
+        );
+    }
+
+    @Test
+    public void testSetSizeWithMore3() {
+        final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
+        list.add("AAA");
+        list.add("BBB");
+        list.add("CCC");
+
+        this.setSizeAndCheck(
+            list,
+            5,
+            "AAA",
+            "BBB",
+            "CCC",
+            null, // inserted null
+            null // inserted null
+        );
+    }
+
+    private void setSizeAndCheck(final AutoExpandArrayList<String> list,
+                                 final int size,
+                                 final String... expected) {
+        this.setSizeAndCheck(
+            list,
+            size,
+            Lists.of(expected)
+        );
+    }
+
+    private void setSizeAndCheck(final AutoExpandArrayList<String> list,
+                                 final int size,
+                                 final List<String> expected) {
+        list.setSize(size);
+
+        this.checkEquals(
+            expected,
+            list
+        );
+    }
+    
+    // List.............................................................................................................
+    
     @Test
     public void testGetSize() {
         final AutoExpandArrayList<String> list = AutoExpandArrayList.empty();
