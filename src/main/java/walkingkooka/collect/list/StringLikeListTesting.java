@@ -48,6 +48,25 @@ public interface StringLikeListTesting extends ListTesting {
         );
     }
 
+    default void getStringOrEmptyAndCheck(final StringLikeList list,
+                                          final int index) {
+        this.getStringOrEmptyAndCheck(
+            list,
+            index,
+            null
+        );
+    }
+
+    default void getStringOrEmptyAndCheck(final StringLikeList list,
+                                          final int index,
+                                          final String expected) {
+        this.checkEquals(
+            expected,
+            list.getStringOrEmpty(index),
+            () -> "getStringOrEmpty " + index
+        );
+    }
+
     default void getStringOrNullAndCheck(final StringLikeList list,
                                          final int index) {
         this.getStringOrNullAndCheck(
