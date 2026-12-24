@@ -34,7 +34,7 @@ import java.util.function.Function;
  * An enumeration with type safe methods to parse, fetch an empty instance and get the actual separator character.
  * Possible new entries include SEMI-COLON and PIPE.
  */
-public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList>
+public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList<T>>
     implements HasDelimiterSeparatedValuesKind,
     HasFileExtension {
 

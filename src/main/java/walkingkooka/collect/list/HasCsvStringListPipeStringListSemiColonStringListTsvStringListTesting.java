@@ -23,9 +23,9 @@ public interface HasCsvStringListPipeStringListSemiColonStringListTsvStringListT
     HasTsvStringListTesting,
     ListTesting {
 
-    default <T extends DelimiterStringList> void toDelimiterStringListAndCheck(final HasCsvStringListPipeStringListSemiColonStringListTsvStringList has,
-                                                                               final DelimiterSeparatedValuesKind<T> kind,
-                                                                               final T expected) {
+    default <T extends DelimiterStringList<T>> void toDelimiterStringListAndCheck(final HasCsvStringListPipeStringListSemiColonStringListTsvStringList has,
+                                                                                  final DelimiterSeparatedValuesKind<T> kind,
+                                                                                  final T expected) {
         this.checkEquals(
             expected,
             has.toDelimiterStringList(kind),
