@@ -60,6 +60,18 @@ public interface StringLikeList extends List<String> {
     }
 
     /**
+     * Getter that returns {@link String empty String} if the index is after the end of this list or the existing null
+     * is null.
+     * <br>
+     * Negative indices are passed to {@link #get(int)}. This never throws {@link IndexOutOfBoundsException}.
+     */
+    default String getStringOrEmpty(final int index) {
+        return CharSequences.nullToEmpty(
+            this.getStringOrNull(index)
+        ).toString();
+    }
+
+    /**
      * Getter that returns null if the index is after the end of this list. Negative indices are passed to {@link #get(int)}.
      * This never throws {@link IndexOutOfBoundsException}.
      */

@@ -69,6 +69,27 @@ public final class StringLikeListTestingTest implements PublicClassTesting<Strin
         );
     }
 
+    // getStringOrEmpty.................................................................................................
+
+    @Test
+    public void testGetStringOrEmptyWhenStringNull() {
+        this.getStringOrEmptyAndCheck(
+            StringList.EMPTY.concat(null)
+                .concat("BBB"),
+            0,
+            ""
+        );
+    }
+
+    @Test
+    public void testGetStringOrEmptyWhenInvalidPositiveIndex() {
+        this.getStringOrEmptyAndCheck(
+            StringList.EMPTY,
+            1,
+            ""
+        );
+    }
+
     // class............................................................................................................
 
     @Override

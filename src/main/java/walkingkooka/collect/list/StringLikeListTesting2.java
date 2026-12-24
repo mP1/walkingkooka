@@ -76,4 +76,26 @@ public interface StringLikeListTesting2<T extends StringLikeList> extends String
             null
         );
     }
+
+    // getStringOrEmpty.................................................................................................
+
+    @Test
+    default void testGetStringOrEmptyWithNegativeIndexFails() {
+        assertThrows(
+            IndexOutOfBoundsException.class,
+            () -> this.createList()
+                .getStringOrEmpty(-1)
+        );
+    }
+
+    @Test
+    default void testGetStringOrEmptyWithSizePlus1() {
+        final T list = this.createList();
+
+        this.getStringOrEmptyAndCheck(
+            list,
+            list.size() + 1,
+            ""
+        );
+    }
 }
