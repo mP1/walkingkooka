@@ -785,7 +785,7 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
 
     abstract T empty();
 
-    // parse.........
+    // parse............................................................................................................
 
     @Override
     public final void testParseStringEmptyFails() {
