@@ -397,7 +397,7 @@ abstract class DelimiterStringListImpl<T extends DelimiterStringListImpl<T>> ext
     }
 
     /**
-     * Returns a {@link List} containing all the lines.
+     * Returns a {@link List} containing all the same {@link String} but grouped into lines.
      */
     public final List<T> lines() {
         if (null == this.lines) {
