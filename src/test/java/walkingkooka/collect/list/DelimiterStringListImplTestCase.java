@@ -984,31 +984,82 @@ public abstract class DelimiterStringListImplTestCase<T extends DelimiterStringL
     }
 
     @Test
+    public final void testParseQuotedEmptyString() {
+        final T delimiterStringList = this.parseStringAndCheck(
+            "\"\"",
+            this.empty()
+                .concat("")
+        );
+        this.getAndCheck(
+            delimiterStringList,
+            0,
+            ""
+        );
+    }
+
+    @Test
+    public final void testParseQuoted() {
+        final T delimiterStringList = this.parseStringAndCheck(
+            "\"abc\"",
+            this.empty()
+                .concat("abc")
+        );
+        this.getAndCheck(
+            delimiterStringList,
+            0,
+            "abc"
+        );
+    }
+
+    @Test
     public final void testParseQuotedWithCr() {
-        this.parseStringAndCheck(
+        final T delimiterStringList = this.parseStringAndCheck(
             "\"abc\r\"",
             this.empty()
                 .concat("abc\r")
+        );
+        this.getAndCheck(
+            delimiterStringList,
+            0,
+            "abc\r"
         );
     }
 
     @Test
     public final void testParseQuotedWithNl() {
-        this.parseStringAndCheck(
+        final T delimiterStringList = this.parseStringAndCheck(
             "\"abc\n\"",
             this.empty()
                 .concat("abc\n")
+        );
+
+        this.getAndCheck(
+            delimiterStringList,
+            0,
+            "abc\n"
         );
     }
 
     @Test
     public final void testParseQuotedCrUnquoted() {
-        this.parseStringAndCheck(
+        final T delimiterStringList = this.parseStringAndCheck(
             "\"abc\"\rdef",
             this.empty()
                 .concat("abc")
                 .lastLineBreak()
                 .concat("def")
+        );
+
+        this.getAndCheck(
+            delimiterStringList,
+            0,
+            "abc"
+        );
+
+        this.getAndCheck(
+            delimiterStringList,
+            1,
+            "def"
         );
     }
 
