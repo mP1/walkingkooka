@@ -20,6 +20,7 @@ package walkingkooka.collect.list;
 import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.InvalidCharacterException;
+import walkingkooka.ToStringTesting;
 import walkingkooka.io.FileExtension;
 import walkingkooka.io.HasFileExtensionTesting;
 import walkingkooka.reflect.PublicClassTesting;
@@ -33,7 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class DelimiterSeparatedValuesKindTest implements PublicClassTesting<DelimiterSeparatedValuesKind<?>>,
     ThrowableTesting,
     HasDelimiterSeparatedValuesKindTesting,
-    HasFileExtensionTesting {
+    HasFileExtensionTesting,
+    ToStringTesting {
 
     // builder..........................................................................................................
 
@@ -483,6 +485,24 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
         this.fileExtensionAndCheck(
             DelimiterSeparatedValuesKind.TAB,
             FileExtension.TSV
+        );
+    }
+
+    // toString.........................................................................................................
+
+    @Test
+    public void testToStringWhenComma() {
+        this.toStringAndCheck(
+            DelimiterSeparatedValuesKind.COMMA,
+            ","
+        );
+    }
+
+    @Test
+    public void testToStringWhenTab() {
+        this.toStringAndCheck(
+            DelimiterSeparatedValuesKind.TAB,
+            "\t"
         );
     }
 

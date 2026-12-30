@@ -80,6 +80,8 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList<T>
                                          final FileExtension fileExtension) {
         super();
         this.character = character;
+        this.toString = String.valueOf(character);
+
         this.newInstance = newInstance;
 
         this.empty = empty;
@@ -415,4 +417,13 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList<T>
     }
 
     private final Optional<FileExtension> fileExtension;
+
+    // Object...........................................................................................................
+
+    @Override
+    public String toString() {
+        return this.toString;
+    }
+
+    private final String toString;
 }
