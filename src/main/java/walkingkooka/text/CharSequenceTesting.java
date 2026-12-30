@@ -127,6 +127,23 @@ public interface CharSequenceTesting extends Testing {
     default void subSequenceAndCheck(final CharSequence chars,
                                      final int start,
                                      final int end,
+                                     final CharSequence expected) {
+        final CharSequence sub = chars.subSequence(start, end);
+
+        this.lengthAndCheck(
+            sub,
+            end - start
+        );
+        this.checkEquals(
+            sub,
+            expected,
+            () -> CharSequences.quoteAndEscape(chars) + " subSequence " + start + ", " + end
+        );
+    }
+
+    default void subSequenceAndCheck(final CharSequence chars,
+                                     final int start,
+                                     final int end,
                                      final String expected) {
         final CharSequence sub = chars.subSequence(start, end);
 
@@ -134,9 +151,10 @@ public interface CharSequenceTesting extends Testing {
             sub,
             end - start
         );
-        this.charAtAndCheck(
-            sub,
-            expected
+        this.checkEquals(
+            sub.toString(),
+            expected,
+            () -> CharSequences.quoteAndEscape(chars) + " subSequence " + start + ", " + end
         );
     }
 }
