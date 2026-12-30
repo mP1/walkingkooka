@@ -35,7 +35,8 @@ import java.util.function.Function;
  * Possible new entries include SEMI-COLON and PIPE.
  */
 public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList<T>>
-    implements HasDelimiterSeparatedValuesKind,
+    implements CharSequence,
+    HasDelimiterSeparatedValuesKind,
     HasFileExtension {
 
     public final static DelimiterSeparatedValuesKind<CsvStringList> COMMA = new DelimiterSeparatedValuesKind<>(
@@ -417,6 +418,33 @@ public final class DelimiterSeparatedValuesKind<T extends DelimiterStringList<T>
     }
 
     private final Optional<FileExtension> fileExtension;
+
+    // CharSequence.....................................................................................................
+
+    @Override
+    public int length() {
+        return 1;
+    }
+
+    @Override
+    public char charAt(final int index) {
+        if(0 != index) {
+            throw new StringIndexOutOfBoundsException("Invalid index " + index + " != 1");
+        }
+        return this.character;
+    }
+
+    @Override
+    public CharSequence subSequence(final int start,
+                                    final int end) {
+        if (0 != start) {
+            throw new StringIndexOutOfBoundsException("Invalid start index " + start + " != 0");
+        }
+        if (1 != end) {
+            throw new StringIndexOutOfBoundsException("Invalid end index " + end + " != 1");
+        }
+        return this;
+    }
 
     // Object...........................................................................................................
 

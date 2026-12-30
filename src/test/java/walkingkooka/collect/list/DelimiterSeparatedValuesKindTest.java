@@ -25,6 +25,7 @@ import walkingkooka.io.FileExtension;
 import walkingkooka.io.HasFileExtensionTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
+import walkingkooka.text.CharSequenceTesting2;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -33,6 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class DelimiterSeparatedValuesKindTest implements PublicClassTesting<DelimiterSeparatedValuesKind<?>>,
     ThrowableTesting,
+    CharSequenceTesting2<DelimiterSeparatedValuesKind<?>>,
     HasDelimiterSeparatedValuesKindTesting,
     HasFileExtensionTesting,
     ToStringTesting {
@@ -506,10 +508,64 @@ public final class DelimiterSeparatedValuesKindTest implements PublicClassTestin
         );
     }
 
+    // CharSequence.....................................................................................................
+
+    @Test
+    public void testLength() {
+        this.lengthAndCheck(
+            this.createCharSequence(),
+            1
+        );
+    }
+
+    @Test
+    public void testSubSequence() {
+        this.subSequenceAndCheck(
+            DelimiterSeparatedValuesKind.COMMA,
+            0,
+            1,
+            DelimiterSeparatedValuesKind.COMMA
+        );
+    }
+
+    @Override
+    public void testSubSequenceEmpty() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testSubSequenceEmpty2() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public DelimiterSeparatedValuesKind<?> createCharSequence() {
+        return DelimiterSeparatedValuesKind.COMMA;
+    }
+
+    // hashCode/equals..................................................................................................
+
+    @Test
+    public void testEqualsDifferent() {
+        this.checkNotEquals(
+            DelimiterSeparatedValuesKind.PIPE
+        );
+    }
+
+    @Override
+    public DelimiterSeparatedValuesKind<?> createObject() {
+        return DelimiterSeparatedValuesKind.COMMA;
+    }
+
     // class............................................................................................................
 
     @Override
     public Class<DelimiterSeparatedValuesKind<?>> type() {
         return Cast.to(DelimiterSeparatedValuesKind.class);
+    }
+
+    @Override
+    public void testTypeNaming() {
+        throw new UnsupportedOperationException();
     }
 }
