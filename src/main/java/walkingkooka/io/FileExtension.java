@@ -97,6 +97,8 @@ public final class FileExtension implements
 
     public final static FileExtension ENV = registerConstant("env");
 
+    public final static FileExtension HEX = registerConstant("hex");
+
     public final static FileExtension JSON = registerConstant("json");
 
     /**

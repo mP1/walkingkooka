@@ -259,6 +259,13 @@ public final class FileExtensionTest implements ComparableTesting2<FileExtension
     // constants........................................................................................................
 
     @Test
+    public void testConstantHex() {
+        this.parentAndCheck(
+            FileExtension.HEX
+        );
+    }
+
+    @Test
     public void testConstantJson() {
         this.parentAndCheck(
             FileExtension.JSON
