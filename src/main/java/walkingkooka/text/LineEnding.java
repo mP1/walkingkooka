@@ -130,6 +130,8 @@ public enum LineEnding implements CharSequence,
 
     private final String value;
 
+    // Object...........................................................................................................
+
     /**
      * Dumps the actual {@link String} holding the line ending characters.
      */
