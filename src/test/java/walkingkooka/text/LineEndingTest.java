@@ -33,6 +33,169 @@ final public class LineEndingTest implements PublicClassTesting<LineEnding>,
     HasTextTesting,
     ToStringTesting {
 
+    // replace..........................................................................................................
+
+    @Test
+    public void testReplaceWithNullTextFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> LineEnding.CR.replace(null)
+        );
+    }
+
+    @Test
+    public void testReplaceWithoutLineEndingsCr() {
+        this.replaceAndCheck(
+            LineEnding.CR,
+            "Hello"
+        );
+    }
+
+    @Test
+    public void testReplaceWithoutLineEndingsCrNl() {
+        this.replaceAndCheck(
+            LineEnding.CRNL,
+            "Hello"
+        );
+    }
+
+    @Test
+    public void testReplaceMixedLineEndingsCr() {
+        this.replaceAndCheck(
+            LineEnding.CR,
+            "First\r" +
+                "Second\n" +
+                "Third\r\n" +
+                "Fourth",
+            "First\r" +
+                "Second\r" +
+                "Third\r" +
+                "Fourth"
+        );
+    }
+
+    @Test
+    public void testReplaceMixedLineEndingsCrNl() {
+        this.replaceAndCheck(
+            LineEnding.CRNL,
+            "First\r" +
+                "Second\n" +
+                "Third\r\n" +
+                "Fourth",
+            "First\r\n" +
+                "Second\r\n" +
+                "Third\r\n" +
+                "Fourth"
+        );
+    }
+
+    @Test
+    public void testReplaceMixedLineEndingsNl() {
+        this.replaceAndCheck(
+            LineEnding.NL,
+            "First\r" +
+                "Second\n" +
+                "Third\r\n" +
+                "Fourth",
+            "First\n" +
+                "Second\n" +
+                "Third\n" +
+                "Fourth"
+        );
+    }
+
+    @Test
+    public void testReplaceMultipleBlankLinesCr() {
+        this.replaceAndCheck(
+            LineEnding.CR,
+            "First\r" +
+                "\r\n" +
+                "\n" +
+                "Fourth",
+            "First\r" +
+                "\r" +
+                "\r" +
+                "Fourth"
+        );
+    }
+
+    @Test
+    public void testReplaceMultipleBlankLinesCrNl() {
+        this.replaceAndCheck(
+            LineEnding.CRNL,
+            "First\r" +
+                "\r\n" +
+                "\n" +
+                "Fourth",
+            "First\r\n" +
+                "\r\n" +
+                "\r\n" +
+                "Fourth"
+        );
+    }
+
+    @Test
+    public void testReplaceMultipleBlankLinesNl() {
+        this.replaceAndCheck(
+            LineEnding.NL,
+            "First\r" +
+                "\r\n" +
+                "\n" +
+                "Fourth",
+            "First\n" +
+                "\n" +
+                "\n" +
+                "Fourth"
+        );
+    }
+
+    @Test
+    public void testReplaceMultipleBlankLinesNone() {
+        this.replaceAndCheck(
+            LineEnding.NONE,
+            "First\r" +
+                "\n" +
+                "\r\n" +
+                "Fourth",
+            "First" +
+                "Fourth"
+        );
+    }
+
+    @Test
+    public void testReplaceMixedLineEndingsNone() {
+        this.replaceAndCheck(
+            LineEnding.NONE,
+            "First\r" +
+                "Second\n" +
+                "Third\r\n" +
+                "Fourth",
+            "First" +
+                "Second" +
+                "Third" +
+                "Fourth"
+        );
+    }
+
+    private void replaceAndCheck(final LineEnding lineEnding,
+                                 final String text) {
+        this.replaceAndCheck(
+            lineEnding,
+            text,
+            text
+        );
+    }
+
+    private void replaceAndCheck(final LineEnding lineEnding,
+                                 final String text,
+                                 final String expected) {
+        this.checkEquals(
+            expected,
+            lineEnding.replace(text),
+            text
+        );
+    }
+
     // HasLineEnding....................................................................................................
 
     @Test

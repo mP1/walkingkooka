@@ -96,6 +96,18 @@ public enum LineEnding implements CharSequence,
         this.value = value;
     }
 
+    /**
+     * Replaces all line endings in the text with this.
+     */
+    public String replace(final String text) {
+        Objects.requireNonNull(text, "text");
+
+        return text.replaceAll(
+            "\\r\\n?|\\n",
+            this.value
+        );
+    }
+
     // HasLineEnding....................................................................................................
 
     @Override
